@@ -1,0 +1,627 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="RoboSyn migration and historical sessions" href="ROBOSYN_MIGRATION.html"><link rel="prev" title="Usage" href="USAGE.html">
+
+    <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>RoboSyn developer reference - RoboSyn-RUA</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/rua.css?v=57efeb7a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #155d83;
+  --color-brand-content: #075f8e;
+  --color-sidebar-background: #f4f7fa;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #78cbe9;
+  --color-brand-content: #78cbe9;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #78cbe9;
+  --color-brand-content: #78cbe9;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">RoboSyn-RUA</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">RoboSyn-RUA</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="first-run.html">First run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent-tutorial.html">Build a controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SETUP.html">Installation and paths</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Verify and replay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ROBOSYN.html">Run a RoboSyn experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GENSIM.html">GenSim Task1177</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER.html">Physical Piper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/README.html">Piper Real2Sim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/INTEGRATION.html">Real2Sim integration</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ROBOSYN_RUA_RESEARCH_LOOP.html">Research loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="NATIVE_EXECUTION.html">Controller sandbox</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="benchmark.html">Results and videos</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="goals.html">Task goals</a><input aria-label="Toggle navigation of Task goals" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="goals/click_bell.html">Click Bell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="goals/drawer_open_place.html">Drawer Open Place</a></li>
+<li class="toctree-l2"><a class="reference internal" href="goals/handle_basket.html">Handle Basket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="goals/item_assembly.html">Item Assembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="goals/items_handover.html">Items Handover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="goals/manipulate_pipette.html">Manipulate Pipette</a></li>
+<li class="toctree-l2"><a class="reference internal" href="goals/mixer_operating.html">Mixer Operating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="goals/sample_loading.html">Sample Loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="goals/table_rearrangement.html">Table Rearrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="goals/water_pouring.html">Water Pouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="goals/task1177.html">GenSim Task1177</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="USAGE.html">Commands and sessions</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">RoboSyn reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ROBOSYN_MIGRATION.html">Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RELIABILITY_FIXES.html">Reliability and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TESTING_POLICY.html">Validation policy</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="robosyn-developer-reference">
+<h1>RoboSyn developer reference<a class="headerlink" href="#robosyn-developer-reference" title="Link to this heading">¶</a></h1>
+<p>Start with the <a class="reference internal" href="ROBOSYN.html"><span class="std std-doc">user guide</span></a> to install and run an experiment. This
+reference documents observation APIs, scene/evaluation behavior and reproducibility;
+users do not need to configure these details for a default run.</p>
+<section id="source-and-environment-pins">
+<h2>Source and environment pins<a class="headerlink" href="#source-and-environment-pins" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>RoboSynChallenge: <code class="docutils literal notranslate"><span class="pre">a4522a3aa544fafff59067c9124a6775fc460f9f</span></code>.</p></li>
+<li><p>EmbodiChain <code class="docutils literal notranslate"><span class="pre">v0.3.3</span></code> with DexSim Engine <code class="docutils literal notranslate"><span class="pre">0.6.0</span></code>.</p></li>
+<li><p>Simulator Python 3.11 with NumPy <code class="docutils literal notranslate"><span class="pre">&gt;=2.0.2,&lt;2.3</span></code>.</p></li>
+<li><p>RTX 5090 builds use <code class="docutils literal notranslate"><span class="pre">torch==2.7.1+cu128</span></code> and <code class="docutils literal notranslate"><span class="pre">torchvision==0.22.1+cu128</span></code>.</p></li>
+<li><p>Host Python, dependencies and Miniforge integrity pins: <code class="docutils literal notranslate"><span class="pre">../dependencies.lock</span></code>.</p></li>
+</ul>
+</section>
+<section id="public-rgb-d-contract">
+<h2>Public RGB-D contract<a class="headerlink" href="#public-rgb-d-contract" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">robosyn_observe</span></code> returns named RGB attachments, measured joints, <code class="docutils literal notranslate"><span class="pre">observation_id</span></code>,
+<code class="docutils literal notranslate"><span class="pre">step_id</span></code>, and <code class="docutils literal notranslate"><span class="pre">cameras</span></code> calibration. Depth is metres; invalid samples are not
+usable targets. <code class="docutils literal notranslate"><span class="pre">T_base_camera</span></code> maps OpenCV camera axes (+x right,+y down,+z forward)
+into robot-base coordinates. It is camera calibration, not a task-object pose.
+Wrist transforms reflect the current measured robot posture.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">robosyn_pixel_to_position</span></code>: supply <code class="docutils literal notranslate"><span class="pre">observation_id</span></code>, <code class="docutils literal notranslate"><span class="pre">camera</span></code>, <code class="docutils literal notranslate"><span class="pre">pixels:[[u,v],...]</span></code>
+and optional <code class="docutils literal notranslate"><span class="pre">radius</span></code> (0..4). Receive validity, median depth/spread and camera/base
+points. Use full-resolution pixels; reject edges, occlusion and inconsistent views.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">robosyn_depth</span></code>: supply <code class="docutils literal notranslate"><span class="pre">observation_id</span></code>, <code class="docutils literal notranslate"><span class="pre">camera</span></code>, <code class="docutils literal notranslate"><span class="pre">region:[x,y,width,height]</span></code>
+and <code class="docutils literal notranslate"><span class="pre">stride</span></code>. It returns a metric grid with null invalid samples (maximum 4096).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">robosyn_project_points</span></code>: supply <code class="docutils literal notranslate"><span class="pre">observation_id</span></code>, <code class="docutils literal notranslate"><span class="pre">camera</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">points_base_m:[[x,y,z],...]</span></code>. It returns projected pixels and a red-cross overlay.
+Projection does not prove contact, visibility or collision clearance.</p></li>
+</ul>
+<p>Motion and reset invalidate old observation IDs. The tools never query ground-truth
+object poses, segmentation IDs, contact state or expert trajectories. Prefer RGB-D
+geometry to apparent RGB size. Use bounded feedback and stop advancing on tracking
+loss. A measured surface point does not automatically define a valid pressing pose.</p>
+<p>The doctor verifies all camera streams, metric geometry against the known static
+table fixture, stale-query rejection, measured joints, a native hold step and
+milestone availability and negative success checks. Its fixture metadata is not controller target information.
+Axial depth is the default; if using a renderer verified to return ray range, set
+<code class="docutils literal notranslate"><span class="pre">ROBOSYN_DEPTH_CONVENTION=range</span></code> for both doctor and launch and require calibration
+to pass. Do not choose a convention from visual plausibility alone.</p>
+</section>
+<section id="environment-and-evaluation-protocol">
+<h2>Environment and evaluation protocol<a class="headerlink" href="#environment-and-evaluation-protocol" title="Link to this heading">¶</a></h2>
+<p>The native ClickBell environment latches success at 4.8 mm button displacement.
+ClickBellTest is not used. Maximum episode length is 361 native steps at 25 Hz.
+Actions are absolute targets in measured active-joint order; inspect published bounds.
+Within-episode appearance randomization is disabled; reset randomization is retained.
+The upstream feasibility probe executes the native Task Program before a fresh
+reset with the accepted seed. A full program can take more steps than the policy
+budget. The audit retains seed, reason and length only for each attempt. A feasible
+scene can still fail the final task predicate.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Task</p></th>
+<th class="head text-right"><p>Policy steps</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">click_bell</span></code></p></td>
+<td class="text-right"><p>361</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_rearrangement</span></code></p></td>
+<td class="text-right"><p>1400</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mixer_operating</span></code></p></td>
+<td class="text-right"><p>1500</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">handle_basket</span></code></p></td>
+<td class="text-right"><p>1500</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">items_handover</span></code></p></td>
+<td class="text-right"><p>1500</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">drawer_open_place</span></code></p></td>
+<td class="text-right"><p>900</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">item_assembly</span></code></p></td>
+<td class="text-right"><p>1500</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">manipulate_pipette</span></code></p></td>
+<td class="text-right"><p>1000</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample_loading</span></code></p></td>
+<td class="text-right"><p>1500</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">water_pouring</span></code></p></td>
+<td class="text-right"><p>1500</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <a class="reference external" href="https://github.com/EDEM-AI/RoboSynChallenge/blob/a4522a3aa544fafff59067c9124a6775fc460f9f/scripts/eval_policy.py#L710-L732">pinned runner</a>
+checks success after policy actions. Reset never earns a pass. The first
+successful action ends the episode unless the environment truncated it or
+elapsed steps reached the limit on that action. A timeout counts as a failure.
+The rate divides successful episodes by evaluated episodes. Skipped feasibility
+candidates do not count. RoboSyn-RUA withholds a final rate for incomplete batches.</p>
+<p>Progress stages are diagnostic. Only native task success completes a task.
+Drawer placement checks horizontal proximity and can finish before closure.
+Pipetting and pouring do not measure liquid volume.</p>
+<p>Run the ten checks sequentially from the repository root.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>task<span class="w"> </span><span class="k">in</span><span class="w"> </span>click_bell<span class="w"> </span>table_rearrangement<span class="w"> </span>mixer_operating<span class="w"> </span>handle_basket<span class="w"> </span>items_handover<span class="w"> </span>drawer_open_place<span class="w"> </span>item_assembly<span class="w"> </span>manipulate_pipette<span class="w"> </span>sample_loading<span class="w"> </span>water_pouring
+<span class="k">do</span>
+<span class="w">    </span><span class="nv">ROBOSYN_TASK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$task</span><span class="s2">"</span><span class="w"> </span>bash<span class="w"> </span>scripts/simulation-env/robosyn.sh<span class="w"> </span>check<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">done</span>
+</pre></div>
+</div>
+</section>
+<section id="seed-protocol-and-submission-admission">
+<h2>Seed protocol and submission admission<a class="headerlink" href="#seed-protocol-and-submission-admission" title="Link to this heading">¶</a></h2>
+<p>New runs use <code class="docutils literal notranslate"><span class="pre">collection_v2</span></code>: both exploration and formal collection IDs now affect
+scene selection. Old configurations without a protocol retain <code class="docutils literal notranslate"><span class="pre">legacy_v1</span></code>; set
+<code class="docutils literal notranslate"><span class="pre">ROBOSYN_SEED_PROTOCOL=legacy_v1</span></code> to reproduce the older mapping in a new run.
+The launcher accepts <code class="docutils literal notranslate"><span class="pre">ROBOSYN_EXPLORATION_COLLECTION</span></code> (default 0) and
+<code class="docutils literal notranslate"><span class="pre">ROBOSYN_FORMAL_COLLECTION</span></code> (default 1). Scene audits record the final accepted seed.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">status.bundles.submission_eligible</span></code>, not <code class="docutils literal notranslate"><span class="pre">rehearsal_qualified</span></code> alone, before
+submission. The latter only confirms a clean evaluated run; the configured success
+count must also be met. See <a class="reference internal" href="RELIABILITY_FIXES.html"><span class="std std-doc">reliability behavior and verification</span></a>
+for seed bounds, model recovery and the no-model-cost DSH image-file probe.</p>
+</section>
+<section id="gpu-admission-and-diagnostics">
+<h2>GPU admission and diagnostics<a class="headerlink" href="#gpu-admission-and-diagnostics" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">scripts/simulation-env/robosyn_agent.sh</span> <span class="pre">...</span></code> now defaults to automatic GPU selection. It
+queries devices individually, accepts valid inventory rows even if another GPU
+fails, and ranks candidates by free memory. Defaults: at least 8192 MiB free,
+at most 1024 MiB used, utilization at most 10%, temperature at most 80 C and
+Default compute mode. Missing metrics make a device unavailable.</p>
+<p>Before creating the research session or starting the model, the launcher runs the
+real reset/RGB-D/hold-step smoke test on a candidate. A failed test tries the next
+eligible GPU. Availability is checked again after the probe. If none passes, the
+launcher exits without starting the Agent. It never terminates other users’ jobs.
+Diagnostic logs are retained under <code class="docutils literal notranslate"><span class="pre">$RAX_RUNTIME_ROOT/gpu-preflight/</span></code>; the doctor
+also prints its simulator artifact directory into those logs.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/simulation-env/robosyn_env.sh
+<span class="nv">PY</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span>
+<span class="c1"># Inventory and threshold checks only; no simulator or model:</span>
+<span class="s2">"</span><span class="nv">$PY</span><span class="s2">"</span><span class="w"> </span>scripts/simulation-env/select_robosyn_gpu.py<span class="w"> </span>--list
+
+<span class="c1"># Automatic selection + actual simulator verification + research:</span>
+bash<span class="w"> </span>scripts/simulation-env/robosyn_agent.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--agent-binary<span class="w"> </span>/path/to/dsh
+
+<span class="c1"># Require a particular physical GPU (still subject to all checks):</span>
+<span class="nv">ROBOSYN_GPU</span><span class="o">=</span><span class="m">3</span><span class="w"> </span>bash<span class="w"> </span>scripts/simulation-env/robosyn_agent.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--agent-binary<span class="w"> </span>/path/to/dsh
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ROBOSYN_GPU=auto</span></code> restores automatic selection if a shell previously exported a
+specific GPU. Optional thresholds: <code class="docutils literal notranslate"><span class="pre">ROBOSYN_MIN_FREE_MIB</span></code>, <code class="docutils literal notranslate"><span class="pre">ROBOSYN_MAX_USED_MIB</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ROBOSYN_MAX_GPU_UTIL</span></code>, <code class="docutils literal notranslate"><span class="pre">ROBOSYN_MAX_GPU_TEMP</span></code>. Standalone selector <code class="docutils literal notranslate"><span class="pre">--help</span></code> also
+exposes probe timeout. A standalone successful probe prints only the GPU UUID on
+stdout, with diagnostics on stderr. The simulator check costs startup time but no
+model tokens. Free memory and utilization are a snapshot, not a scheduler reservation;
+another user’s job can still claim the GPU after the check.</p>
+</section>
+<section id="staged-research-and-shared-memory">
+<h2>Staged research and shared memory<a class="headerlink" href="#staged-research-and-shared-memory" title="Link to this heading">¶</a></h2>
+<p>The RoboSyn research workflow breaks a task into ordered stages defined in its
+goal. Task-specific evaluators provide milestone verdicts and current
+conditions for stage handoff.</p>
+<p>After an interactive milestone succeeds, the harness pauses further
+interactive exploration until the Agent registers the stage controller and
+completes its rehearsal batch. <code class="docutils literal notranslate"><span class="pre">ROBOSYN_MILESTONE_LAYOUTS</span></code> controls both the
+batch size and the distinct-layout pass count required for a checkpoint,
+with a default of three.</p>
+<p>Verified controller stages become immutable checkpoints. The harness runs
+the checkpointed prefix in the same episode before the next-stage controller
+and checks current postconditions at each handoff. Repair candidates must
+pass validation before replacing a checkpoint. Replacing a prefix invalidates
+dependent checkpoints so they can be revalidated.</p>
+<p>Shared experience is stored in each task’s <code class="docutils literal notranslate"><span class="pre">MEMORY.md</span></code>. New workspaces
+receive it as <code class="docutils literal notranslate"><span class="pre">memory/INDEX.md</span></code>. Eligible structured reports from
+<code class="docutils literal notranslate"><span class="pre">memory/task-experience.json</span></code> are appended at session exit using Goal,
+Conditions, Method, Outcome, and Evidence fields. Entries remain
+Agent-reported observations.</p>
+<p>Stage controllers declare their goal-defined stage ID in <code class="docutils literal notranslate"><span class="pre">stage.json</span></code>.
+Final submission still follows the configured native task-success gate.
+The harness resumes voluntary Agent exits while exploration remains open.
+Host execution errors stop rehearsal batches after the first failed launch.</p>
+<p>Offline regression checks cover stage parsing, checkpoint counting, repair
+promotion, handoff guards, contact-gap recovery, delayed native completion,
+stage-log publication and shared-memory bookkeeping. The <a class="reference internal" href="benchmark.html"><span class="std std-doc">RoboSynChallenge results</span></a>
+cover all ten tasks and link to the recorded native verdicts.</p>
+<section id="custom-goals">
+<h3>Custom goals<a class="headerlink" href="#custom-goals" title="Link to this heading">¶</a></h3>
+<p>Each RoboSyn task has a default <code class="docutils literal notranslate"><span class="pre">GOAL.md</span></code> under
+<code class="docutils literal notranslate"><span class="pre">services/robosyn/goals/&lt;task&gt;/</span></code>. Add <code class="docutils literal notranslate"><span class="pre">--goal-file</span> <span class="pre">/path/to/goal.md</span></code> to the
+agent launch command to override it for one run. Use UTF-8 Markdown and describe
+the desired outcome. RoboSyn-RUA saves the exact text as <code class="docutils literal notranslate"><span class="pre">task_description</span></code> in
+<code class="docutils literal notranslate"><span class="pre">operator-input.json</span></code> and renders it in the agent’s <code class="docutils literal notranslate"><span class="pre">TASK.md</span></code>.</p>
+<p>The task’s native evaluator determines success. For example, asking for a
+particular grasp in the goal guides the agent, while scoring still follows the
+registered evaluator.</p>
+</section>
+</section>
+<section id="scores-and-recordings">
+<h2>Scores and recordings<a class="headerlink" href="#scores-and-recordings" title="Link to this heading">¶</a></h2>
+<p>Confirmed native success scores 1; confirmed failure scores 0. Missing native
+evidence leaves the episode unscored and the native-only formal rate unavailable. Inspect
+<code class="docutils literal notranslate"><span class="pre">score_complete</span></code>, <code class="docutils literal notranslate"><span class="pre">missing_score_count</span></code> and <code class="docutils literal notranslate"><span class="pre">missing_score_policy</span></code> before reporting
+an average. A running batch is not a final result. Report execution and
+infrastructure errors separately. A process exit code of zero does not establish
+task success.</p>
+<p><code class="docutils literal notranslate"><span class="pre">published/formal_batch.json</span></code> records batch status and episode summaries.
+<code class="docutils literal notranslate"><span class="pre">published/runs/&lt;RUN_ID&gt;/stdout.log</span></code> combines controller output in stage order;
+<code class="docutils literal notranslate"><span class="pre">stages/stage-&lt;INDEX&gt;/</span></code> retains individual stdout, stderr and log metadata.
+Private simulator logs are under <code class="docutils literal notranslate"><span class="pre">native/results/&lt;EPISODE_ID&gt;/sim/worker.log</span></code>.
+Research notes and structured reports are in <code class="docutils literal notranslate"><span class="pre">agent-workspace/memory/</span></code>.</p>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>First check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No available GPU</p></td>
+<td><p>Run the availability command below; inspect occupancy and device errors</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU probe failed</p></td>
+<td><p>Read <code class="docutils literal notranslate"><span class="pre">$RAX_RUNTIME_ROOT/gpu-preflight/</span></code> logs and the printed simulator artifact directory</p></td>
+</tr>
+<tr class="row-even"><td><p>Native folders contain only logs, with no video</p></td>
+<td><p>Inspect <code class="docutils literal notranslate"><span class="pre">sim/worker.log</span></code>; startup may have failed before the first observation</p></td>
+</tr>
+<tr class="row-odd"><td><p>DSH executable exists but Agent cannot launch</p></td>
+<td><p>Verify <code class="docutils literal notranslate"><span class="pre">node</span> <span class="pre">--version</span></code>, Node on PATH and the DSH binary path</p></td>
+</tr>
+<tr class="row-even"><td><p>npm-installed Codex cannot find Node</p></td>
+<td><p>Add the existing Node bin directory to PATH or set <code class="docutils literal notranslate"><span class="pre">RAX_CODEX_NODE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>ChatGPT connection times out or workspace routing fails</p></td>
+<td><p>Test connectivity from Linux; configure a working server proxy or SSH-forwarded proxy before relaunching</p></td>
+</tr>
+<tr class="row-even"><td><p>Controller sandbox fails</p></td>
+<td><p>Verify bubblewrap is on PATH and rerun <code class="docutils literal notranslate"><span class="pre">check-runtime</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Formal results missing</p></td>
+<td><p>Check <code class="docutils literal notranslate"><span class="pre">formal.json</span></code> and <code class="docutils literal notranslate"><span class="pre">state.json</span></code> for submission eligibility or errors</p></td>
+</tr>
+<tr class="row-even"><td><p>Images cannot be opened</p></td>
+<td><p>Use the <a class="reference internal" href="RELIABILITY_FIXES.html#images-and-sandbox-paths"><span class="std std-ref">DSH image-access probe</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Codex needs provider connectivity from the <strong>Linux server</strong>. A VPN on another
+machine does not automatically provide that route. If a proxy is required,
+export <code class="docutils literal notranslate"><span class="pre">HTTP_PROXY</span></code> and <code class="docutils literal notranslate"><span class="pre">HTTPS_PROXY</span></code> before launching; the Codex launcher preserves
+explicit proxy and certificate settings. Keep any SSH proxy tunnel connected for
+the entire run. The robot-command sandbox retains its managed network policy.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ROBOSYN_MIGRATION.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">RoboSyn migration and historical sessions</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="USAGE.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Usage</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">RoboSyn developer reference</a><ul>
+<li><a class="reference internal" href="#source-and-environment-pins">Source and environment pins</a></li>
+<li><a class="reference internal" href="#public-rgb-d-contract">Public RGB-D contract</a></li>
+<li><a class="reference internal" href="#environment-and-evaluation-protocol">Environment and evaluation protocol</a></li>
+<li><a class="reference internal" href="#seed-protocol-and-submission-admission">Seed protocol and submission admission</a></li>
+<li><a class="reference internal" href="#gpu-admission-and-diagnostics">GPU admission and diagnostics</a></li>
+<li><a class="reference internal" href="#staged-research-and-shared-memory">Staged research and shared memory</a><ul>
+<li><a class="reference internal" href="#custom-goals">Custom goals</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#scores-and-recordings">Scores and recordings</a></li>
+<li><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=a233bf07"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/videos.js?v=2b3ed327"></script>
+    </body>
+</html>

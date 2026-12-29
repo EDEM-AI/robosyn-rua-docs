@@ -1,0 +1,684 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Real2Sim integration with the common Harness" href="INTEGRATION.html"><link rel="prev" title="Physical Piper with the common research harness" href="../PIPER.html">
+
+    <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>Piper Real2Sim in RoboSyn-RUA - RoboSyn-RUA</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/rua.css?v=57efeb7a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #155d83;
+  --color-brand-content: #075f8e;
+  --color-sidebar-background: #f4f7fa;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #78cbe9;
+  --color-brand-content: #78cbe9;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #78cbe9;
+  --color-brand-content: #78cbe9;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">RoboSyn-RUA</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">RoboSyn-RUA</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../first-run.html">First run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agent-tutorial.html">Build a controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SETUP.html">Installation and paths</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../controllers.html">Verify and replay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN.html">Run a RoboSyn experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GENSIM.html">GenSim Task1177</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER.html">Physical Piper</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Piper Real2Sim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="INTEGRATION.html">Real2Sim integration</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ARCHITECTURE.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN_RUA_RESEARCH_LOOP.html">Research loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../NATIVE_EXECUTION.html">Controller sandbox</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../benchmark.html">Results and videos</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../goals.html">Task goals</a><input aria-label="Toggle navigation of Task goals" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../goals/click_bell.html">Click Bell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/drawer_open_place.html">Drawer Open Place</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/handle_basket.html">Handle Basket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/item_assembly.html">Item Assembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/items_handover.html">Items Handover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/manipulate_pipette.html">Manipulate Pipette</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/mixer_operating.html">Mixer Operating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/sample_loading.html">Sample Loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/table_rearrangement.html">Table Rearrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/water_pouring.html">Water Pouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/task1177.html">GenSim Task1177</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../USAGE.html">Commands and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN_REFERENCE.html">RoboSyn reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN_MIGRATION.html">Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RELIABILITY_FIXES.html">Reliability and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TESTING_POLICY.html">Validation policy</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="piper-real2sim-in-robosyn-rua">
+<h1>Piper Real2Sim in RoboSyn-RUA<a class="headerlink" href="#piper-real2sim-in-robosyn-rua" title="Link to this heading">¶</a></h1>
+<p>The latest <code class="docutils literal notranslate"><span class="pre">real2sim/piper</span></code> reconstruction implementation is integrated locally
+with the current common Harness on <code class="docutils literal notranslate"><span class="pre">integration/real-sim-loop</span></code>. Original development
+worktrees remain unchanged. See <a class="reference internal" href="INTEGRATION.html"><span class="std std-doc">INTEGRATION.md</span></a> for current entry
+points, validation and the remaining interactive <code class="docutils literal notranslate"><span class="pre">sim_piper</span></code> boundary.</p>
+<section id="asset-selection-rule">
+<h2>Asset selection rule<a class="headerlink" href="#asset-selection-rule" title="Link to this heading">¶</a></h2>
+<p><strong>优先复用 RoboSyn；缺失或有观测证据不匹配的局部，再自行重建。</strong>
+复用范围包括模型、材质依赖、缩放/局部坐标、碰撞生成配置、物理参数和适用的任务接触逻辑。
+新 Episode 需重新配准位姿，并验证关键物体的外观和接触。记录检索结果、来源/哈希、
+复用与修改的部位、缺口证据；开关缺少活动机构时优先局部补充，保留匹配的机身。</p>
+<p><code class="docutils literal notranslate"><span class="pre">real2sim_plan_fidelity</span></code> 会检索 <code class="docutils literal notranslate"><span class="pre">backend_options.task_asset_root</span></code> 下对应任务的
+<code class="docutils literal notranslate"><span class="pre">gym_config.json</span></code> 并返回候选；自主 <code class="docutils literal notranslate"><span class="pre">observe</span></code> 同时向 Agent 返回该规则和候选。
+候选清单不是整库检索或通过验收；旧的 <code class="docutils literal notranslate"><span class="pre">reconstruct_scene</span></code> / 自主结构重建仍会替换模型，
+尚需复用装载适配，不能把旧结果称为完整复用。执行前阅读
+<a class="reference external" href="https://github.com/EDEM-AI/autoreal/blob/main/agent_skills/real2sim/piper-task-fidelity/references/asset-reuse.md">Agent 复用规则与工具边界 (private repository)</a>。</p>
+</section>
+<section id="architecture-and-merge-boundary">
+<h2>Architecture and merge boundary<a class="headerlink" href="#architecture-and-merge-boundary" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Implementation</p></th>
+<th class="head"><p>Relationship to the physical branch</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sessions, budgets, audit, Context, research memory</p></td>
+<td><p>Current common RoboSyn-RUA frontend and Harness</p></td>
+<td><p>Reused</p></td>
+</tr>
+<tr class="row-odd"><td><p>Offline MCP backend</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">services/real2sim/backend.py</span></code></p></td>
+<td><p>Registered separately as <code class="docutils literal notranslate"><span class="pre">real2sim</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Recorder adapter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">services/real2sim/recordings.py</span></code></p></td>
+<td><p>Reads existing <code class="docutils literal notranslate"><span class="pre">services/piper/episode_recording.py</span></code> v1 files; no recorder changes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Physical Piper configuration</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">services/real2sim/profile.py</span></code></p></td>
+<td><p>Imports stateless FK, limits, gripper bounds and accepted TCP from <code class="docutils literal notranslate"><span class="pre">services/piper/</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Candidate visual/collision model</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">services/real2sim/piper.py</span></code></p></td>
+<td><p>Reads an explicitly selected Piper-compatible URDF; reports differences from the physical profile</p></td>
+</tr>
+<tr class="row-odd"><td><p>RGB-D geometry</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">services/real2sim/geometry.py</span></code>, <code class="docutils literal notranslate"><span class="pre">surface.py</span></code></p></td>
+<td><p>Planes and textured observed surfaces with metric coordinates</p></td>
+</tr>
+<tr class="row-even"><td><p>Blender / EmbodiChain</p></td>
+<td><p>Separate worker processes</p></td>
+<td><p>Isolated dependencies; no SDK or CAN connection</p></td>
+</tr>
+<tr class="row-odd"><td><p>Workspace recipe</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">real2sim_agent/</span></code>, <code class="docutils literal notranslate"><span class="pre">agent_skills/real2sim/</span></code></p></td>
+<td><p>Overlays instructions on the existing Context API for both Claude and DeepSeek</p></td>
+</tr>
+<tr class="row-even"><td><p>Comparison</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">services/real2sim/evaluation.py</span></code></p></td>
+<td><p>Pairs actual camera capture times; missing fidelity evidence stays unknown</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The shared integration diff is limited to backend registration, optional template
+overlay, recipe selection in both launchers, offline tool facts and capability-gated
+live-camera instructions in the shared Gemini skill. The physical
+driver, recorder, FK/IK, safety, camera and task APIs are unchanged. There is no copied
+Piper driver inside Real2Sim. When merging the two development streams, preserve the
+newer physical implementation of <code class="docutils literal notranslate"><span class="pre">services/piper/</span></code>; the offline profile reads it.</p>
+<p>Runtime artifacts, raw data, large meshes, simulation environments and dependency
+checkouts are ignored by Git. Source-to-archive mappings and SHA-256 hashes are stored
+with each imported episode. <code class="docutils literal notranslate"><span class="pre">recording.json</span></code> is the normalized archive entry point;
+absolute paths inside the copied raw recorder manifest remain source provenance.</p>
+</section>
+<section id="verified-scope">
+<h2>Verified scope<a class="headerlink" href="#verified-scope" title="Link to this heading">¶</a></h2>
+<p>The mixer-task foreground pipeline now runs local semantic segmentation, RGB-D
+support and observed-surface reconstruction, retained CAD priors, shared Blender assets, dual-arm
+EmbodiChain replay, fixed/wrist-camera rendering, explicit real/sim metrics,
+bounded parameter refinement and multi-episode processing. See
+<a class="reference external" href="https://github.com/EDEM-AI/autoreal/blob/main/docs/real2sim/PROGRESS.md">PROGRESS.md (private repository)</a> for the eleven-goal acceptance matrix and actual evidence.</p>
+<p>Thirty current native recordings were analyzed; three mixer episodes were
+reconstructed and rendered with shared assets. A three-evaluation refinement run
+improved mean task-object/view estimated silhouette IoU from 0.461 to 0.766.
+References are model estimates, not ground truth. The cached EmbodiChain 100 mm
+Piper candidate matches software FK; physical geometry remains unverified.</p>
+<p>Physics replay uses confirmed executed gripper targets and never drives object
+poses. The 120-second grasp window did not lift the cup. Its wrist view was occluded
+by the simulated gripper base; per-view quality and failures are retained. Full
+physical grasp/place/switch success, precise collision/material reconstruction,
+independent calibration and complete object orientation recovery remain unfinished.
+The current reconstruction profile is specific to the mixer task.</p>
+</section>
+<section id="runtime-setup">
+<h2>Runtime setup<a class="headerlink" href="#runtime-setup" title="Link to this heading">¶</a></h2>
+<p>Use the shared Python 3.12 host environment, FFmpeg and FFprobe for CPU development.
+Install the optional reconstruction dependency in that environment. Simulator
+workers retain their separate pinned Python 3.11 environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/host_env.sh
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-r<span class="w"> </span>requirements-real2sim.txt
+<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>local_tests/unit/test_real2sim*<span class="w"> </span>-q
+</pre></div>
+</div>
+<p>The simulator uses the exact external source revision and resolved packages recorded
+under <code class="docutils literal notranslate"><span class="pre">real2sim/configs/runtime/</span></code>. It is loaded through the worker’s <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code>;
+the external checkout is not patched or installed into the hardware environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.11<span class="w"> </span>.sim-venv
+uv<span class="w"> </span>pip<span class="w"> </span>sync<span class="w"> </span>--python<span class="w"> </span>.sim-venv/bin/python<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>real2sim/configs/runtime/requirements-sim.lock<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--extra-index-url<span class="w"> </span>http://pyp.open3dv.site:2345/simple/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--allow-insecure-host<span class="w"> </span>pyp.open3dv.site<span class="w"> </span>--index-strategy<span class="w"> </span>unsafe-best-match
+</pre></div>
+</div>
+<p>Obtain Blender and <code class="docutils literal notranslate"><span class="pre">piper_ros</span></code> from the pinned URLs/revisions in
+<code class="docutils literal notranslate"><span class="pre">real2sim/configs/runtime/sources.json</span></code>. The tested Blender runtime is the standalone
+4.2.0 executable. The bpy wheel created files but crashed during interpreter exit
+on this host, so it is not used by the host tool. Keep dependency checkouts under
+ignored <code class="docutils literal notranslate"><span class="pre">external/</span></code> or an operator-owned path.</p>
+<p>Copy <code class="docutils literal notranslate"><span class="pre">examples/real2sim.json</span></code> to a local settings file and set absolute paths. Optional
+worker settings are <code class="docutils literal notranslate"><span class="pre">piper_urdf</span></code>, <code class="docutils literal notranslate"><span class="pre">piper_package_root</span></code>, <code class="docutils literal notranslate"><span class="pre">sim_python</span></code> and
+<code class="docutils literal notranslate"><span class="pre">blender_binary</span></code>. <code class="docutils literal notranslate"><span class="pre">piper_urdf</span></code> is explicit: no candidate is silently selected to make
+the gripper width fit. The model report includes the physical profile and hashes of
+its source files. <code class="docutils literal notranslate"><span class="pre">agent_python</span></code> and <code class="docutils literal notranslate"><span class="pre">protected_paths</span></code> retain existing Harness meaning.</p>
+</section>
+<section id="local-cli">
+<h2>Local CLI<a class="headerlink" href="#local-cli" title="Link to this heading">¶</a></h2>
+<p>All paths passed as episode inputs are relative to the configured dataset root.
+Output and reports must be outside that root. These commands use the same
+implementations as the MCP tools:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>inspect-recordings
+
+<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>inspect-piper-model
+
+<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>reconstruct-support<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--manifest<span class="w"> </span>SESSION/recordings/RECORDING/manifest.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--camera<span class="w"> </span>cam_high<span class="w"> </span>--frame-index<span class="w"> </span><span class="m">0</span><span class="w"> </span>--roi<span class="w"> </span><span class="m">220</span><span class="w"> </span><span class="m">190</span><span class="w"> </span><span class="m">460</span><span class="w"> </span><span class="m">310</span>
+
+<span class="c1"># Use the exact scene path returned above.</span>
+<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>generate-assets<span class="w"> </span>--scene<span class="w"> </span>/path/returned/scene.json
+
+<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>replay-recording<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--manifest<span class="w"> </span>SESSION/recordings/RECORDING/manifest.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--arm<span class="w"> </span>left<span class="w"> </span>--camera<span class="w"> </span>cam_high<span class="w"> </span>--duration-s<span class="w"> </span><span class="m">2</span>
+
+<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>compare-replay<span class="w"> </span>--replay<span class="w"> </span>/path/returned/replay.json
+</pre></div>
+</div>
+<p>Omit <code class="docutils literal notranslate"><span class="pre">--camera</span></code> only for an explicitly uncalibrated diagnostic view. A left-base
+camera cannot render a right arm in the same scene without a measured inter-base
+transform. Interpolation refuses extrapolation and gaps greater than 0.5 s.</p>
+<p>Every worker run has a fresh directory, a log and an execution receipt. Default
+worker timeout is 180 seconds; single-arm replay is capped at 120 seconds; scene replay at 180 seconds. A nonzero
+exit, timeout or missing result is a failed execution even when partial files exist.
+The worker bundles local meshes and uses a short temporary load path to avoid the
+DexSim native material-name length limit; the model bundle is retained with output.</p>
+</section>
+<section id="agent-harness">
+<h2>Agent Harness<a class="headerlink" href="#agent-harness" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/configure_auto_research.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--benchmark<span class="w"> </span>real2sim<span class="w"> </span>--observation-profile<span class="w"> </span>rgbd<span class="w"> </span>--sim-gpu<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--task<span class="w"> </span>reconstruct_piper<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backend-options<span class="w"> </span>/path/to/local-settings.json
+</pre></div>
+</div>
+<p>Use the existing launcher’s <code class="docutils literal notranslate"><span class="pre">--prepare-only</span></code> mode to inspect the workspace without
+starting a model. The Real2Sim recipe uses the existing Context API, episode lifecycle,
+MCP audit and cross-session research memory. It exposes no physical motion tool and
+does not require robot-controller registration or formal submission for reconstruction.
+Its inspection responses point to full sample arrays in workspace artifacts instead
+of filling model context with thousands of telemetry rows. No model-provider call
+or external publication is required for the local verification suite.</p>
+</section>
+<section id="full-scene-tools-and-cli">
+<h2>Full scene tools and CLI<a class="headerlink" href="#full-scene-tools-and-cli" title="Link to this heading">¶</a></h2>
+<p>Read TASK.md and prioritize task objects, targets, actuators and contact supports.
+<code class="docutils literal notranslate"><span class="pre">real2sim_plan_fidelity</span></code> checks an Agent-supplied object/alias catalog and retains task
+quotes; explicit distractors may have coarse appearance, while relevant interfaces
+require detailed geometry and separate contact/view checks. Unknown relevance stays
+critical. It is not an arbitrary-task semantic parser. A ready-to-use catalog is
+<code class="docutils literal notranslate"><span class="pre">examples/real2sim-mixer-fidelity.json</span></code> (<code class="docutils literal notranslate"><span class="pre">workflow</span> <span class="pre">--action</span> <span class="pre">plan-fidelity</span></code>).</p>
+<p>For the measured mixer profile, <code class="docutils literal notranslate"><span class="pre">real2sim_refine_mixer</span></code> fits annotated RGB-D plate and
+inclined console regions, projects real appearance and builds closed body/knob/socket
+geometry plus a separate T-paddle articulation. <code class="docutils literal notranslate"><span class="pre">real2sim_export_real_clip</span></code> exports
+whole source intervals by capture timestamps. <code class="docutils literal notranslate"><span class="pre">real2sim_register_object</span></code> obtains a
+fresh shared-object pose candidate from task-masked RGB-D; no calibration is activated.
+<code class="docutils literal notranslate"><span class="pre">real2sim_probe_mixer_colliders</span></code> tests native support, loaded root matrix and driven
+hinge range. It does not validate contact-driven switching or a latch force model.</p>
+<p>The reviewed <code class="docutils literal notranslate"><span class="pre">real2sim/assets/templates/labnet_mixer</span></code> bundle is small enough to track
+in Git (~291 kB). <code class="docutils literal notranslate"><span class="pre">real2sim_use_asset_template</span></code> requires <code class="docutils literal notranslate"><span class="pre">scene</span></code>, <code class="docutils literal notranslate"><span class="pre">template_id</span></code>, a fresh
+<code class="docutils literal notranslate"><span class="pre">T_base_object</span></code> and <code class="docutils literal notranslate"><span class="pre">pose_provenance</span></code>; it places support and hinge consistently and
+preserves unverified mechanism/fidelity status. The bundle stores object-local
+geometry, not an episode’s default world placement. Large videos/caches stay ignored.</p>
+<p>New Agent workspaces automatically receive <code class="docutils literal notranslate"><span class="pre">real2sim_agent/memory/</span></code> plus the
+<code class="docutils literal notranslate"><span class="pre">piper-task-fidelity</span></code> skill. Start at <code class="docutils literal notranslate"><span class="pre">memory/INDEX.md</span></code>; use <code class="docutils literal notranslate"><span class="pre">WORKFLOW.md</span></code> for the
+task-driven loop and <code class="docutils literal notranslate"><span class="pre">LESSONS.md</span></code> for verified native/runtime failure fixes.</p>
+<p>The existing audited MCP frontend exposes <code class="docutils literal notranslate"><span class="pre">real2sim_segment_recording</span></code>,
+<code class="docutils literal notranslate"><span class="pre">real2sim_reconstruct_scene</span></code>, <code class="docutils literal notranslate"><span class="pre">real2sim_build_scene_assets</span></code>,
+<code class="docutils literal notranslate"><span class="pre">real2sim_compose_scene_project</span></code>, <code class="docutils literal notranslate"><span class="pre">real2sim_recover_motion</span></code>, <code class="docutils literal notranslate"><span class="pre">real2sim_run_scene</span></code>,
+<code class="docutils literal notranslate"><span class="pre">real2sim_recover_transfer</span></code>, <code class="docutils literal notranslate"><span class="pre">real2sim_compose_transfer_video</span></code>,
+<code class="docutils literal notranslate"><span class="pre">real2sim_evaluate_scene</span></code>, <code class="docutils literal notranslate"><span class="pre">real2sim_refine_scene</span></code> and <code class="docutils literal notranslate"><span class="pre">real2sim_batch_episodes</span></code>.
+Read <code class="docutils literal notranslate"><span class="pre">agent_skills/real2sim/piper-scene-reconstruction/SKILL.md</span></code> for argument flow,
+provenance and the measured limitations. <code class="docutils literal notranslate"><span class="pre">run_scene</span></code> has separate <code class="docutils literal notranslate"><span class="pre">kinematic</span></code> and
+<code class="docutils literal notranslate"><span class="pre">physics</span></code> modes; only the former can optionally drive estimated object poses.</p>
+<p>For a complete cup-transfer inspection, segment right-wrist keyframes spanning
+approach, carry and release, then call <code class="docutils literal notranslate"><span class="pre">real2sim_recover_transfer</span></code> with <code class="docutils literal notranslate"><span class="pre">start_s</span></code>
+and <code class="docutils literal notranslate"><span class="pre">duration_s</span></code>. It requires confirmed gripper events and consistent rim estimates.
+<code class="docutils literal notranslate"><span class="pre">placement_observed:</span> <span class="pre">true</span></code> fits a support-conditioned registration candidate and
+marks the inferred support extent; it does not activate calibration or prove physics.
+Pass the returned scene and motion to <code class="docutils literal notranslate"><span class="pre">real2sim_run_scene(mode=&quot;kinematic&quot;,</span> <span class="pre">...)</span></code>
+with cameras <code class="docutils literal notranslate"><span class="pre">cam_high</span></code> and <code class="docutils literal notranslate"><span class="pre">task_overview</span></code>. <code class="docutils literal notranslate"><span class="pre">real2sim_compose_transfer_video</span></code> combines
+the two real cameras with that synthetic view, labels estimated motion and requires
+every expected frame. The verified local 120-second delivery and limitations are
+linked from <a class="reference external" href="https://github.com/EDEM-AI/autoreal/blob/main/docs/real2sim/PROGRESS.md">PROGRESS.md (private repository)</a>.</p>
+<p>These operations are also available through the shared CLI, with arguments in a
+JSON object rather than shell-encoded arrays:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>--report<span class="w"> </span>/path/to/receipt.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>workflow<span class="w"> </span>--action<span class="w"> </span>batch-episodes<span class="w"> </span>--arguments<span class="w"> </span>/path/to/batch.json
+</pre></div>
+</div>
+<p>Example <code class="docutils literal notranslate"><span class="pre">batch.json</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"manifests"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"SESSION/recordings/RECORDING/manifest.json"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"physics"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"selections"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"SESSION/recordings/RECORDING/manifest.json"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"frame_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"start_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"duration_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"cameras"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"cam_high"</span><span class="p">,</span><span class="w"> </span><span class="s2">"cam_right_wrist"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Choose a visible fixed-camera observation for reconstruction and a task interval
+supported by recorded timestamps. Omitting <code class="docutils literal notranslate"><span class="pre">selections</span></code> runs a two-second replay
+smoke test. Available stages are <code class="docutils literal notranslate"><span class="pre">inspect</span></code>, <code class="docutils literal notranslate"><span class="pre">segment</span></code>, <code class="docutils literal notranslate"><span class="pre">reconstruct</span></code>, <code class="docutils literal notranslate"><span class="pre">kinematic</span></code>
+and <code class="docutils literal notranslate"><span class="pre">physics</span></code>; summaries retain per-episode failures, source hashes, asset reuse,
+quality flags and JSON/CSV outputs. Processing counts are not task success rates.</p>
+<p>The full workflow additionally needs <code class="docutils literal notranslate"><span class="pre">sam3_source</span></code>, <code class="docutils literal notranslate"><span class="pre">sam3_checkpoint</span></code>,
+<code class="docutils literal notranslate"><span class="pre">task_asset_root</span></code> and optionally <code class="docutils literal notranslate"><span class="pre">asset_library_root</span></code>. Set <code class="docutils literal notranslate"><span class="pre">left_from_right_base</span></code>
+only with explicit provenance; existing historical estimates are not measured
+calibration. <code class="docutils literal notranslate"><span class="pre">feedback_limit_tolerance_rad</span></code> defaults to zero. A nonzero value up to
+0.005 only permits logged target projection for tiny recorded boundary noise; it
+never rewrites raw feedback. Unknown or negative gripper feedback is preserved by
+intake and cannot silently become a valid simulation command.</p>
+<p>Blender exports triangulated OBJ with copied textures. Native scene replay uses
+separate compound task colliders: an open cup with 32 tapered wall segments and a
+thin disk bottom, plus an opaque mixer body/support prior. Wall thickness, support
+extent, mass and friction remain explicit unmeasured priors. Asset keys describe
+source geometry and import rotation, so poses
+and episode dimensions can reuse shared objects. New scenes apply explicit scale
+factors to the canonical cached meshes. <code class="docutils literal notranslate"><span class="pre">.blend</span></code>/GLB composition uses the current
+scene state and retains source provenance.</p>
+</section>
+<section id="remaining-validation-gates">
+<h2>Remaining validation gates<a class="headerlink" href="#remaining-validation-gates" title="Link to this heading">¶</a></h2>
+<p>Reconcile collision geometry, wrist-camera visibility and inter-base registration;
+then validate ordered physical grasp, lift, transport, release, stable placement and
+switch actuation. The switch is currently static CAD without a reconstructed
+actuator. Independent object poses/material measurements are still needed for
+accuracy claims. Promote a complete-task Skill only after actual physical replay
+passes and repeat that validation across episodes.</p>
+</section>
+<section id="fidelity-checks-added-on-2026-11-06">
+<h2>Fidelity checks added on 2026-11-06<a class="headerlink" href="#fidelity-checks-added-on-2026-11-06" title="Link to this heading">¶</a></h2>
+<p>Kinematic rendering explicitly refreshes the native scene at zero time after setting
+joints. Physics initializes from feedback with zero velocity, samples joint feedback
+and confirmed gripper targets at 60 Hz (240 Hz integration), and renders the state at
+the labelled time instead of advancing one video frame first. Joint assignment alone
+is not proof that renderer link transforms are current.</p>
+<p>The pinned native reset uses intrinsic XYZ Euler angles; use <code class="docutils literal notranslate"><span class="pre">native_euler_degrees</span></code>
+for object/robot configurations and check the actual loaded matrix. URDF origin rpy
+uses extrinsic xyz and must remain separate. An explicit per-arm
+<code class="docutils literal notranslate"><span class="pre">replay_parameters.gripper_feedback_zero_offsets_m</span></code> can represent a labelled offline
+closed-jaw zero candidate (bounded to 5 mm); defaults stay strict and raw feedback is
+never overwritten. A source joint beyond model/project limits is not fixed by this.</p>
+<p>The tested default is <code class="docutils literal notranslate"><span class="pre">hybrid</span></code>, 8 spp and a 0.02 m near plane. This excludes the
+candidate camera housing from its own view in this runtime; it does not verify the
+physical camera mount or collision model. <code class="docutils literal notranslate"><span class="pre">scene.render_parameters</span></code> records
+<code class="docutils literal notranslate"><span class="pre">renderer</span></code>, <code class="docutils literal notranslate"><span class="pre">spp</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_near_m</span></code> and bounded <code class="docutils literal notranslate"><span class="pre">light_scale</span></code> settings.</p>
+<p>Opaque mixer visuals now use aligned RGB-D triangles and RGB texture, preserving
+metric points and rejecting depth-discontinuity bridges. Unseen faces remain unknown;
+CAD priors are retained separately and supply independent body/support colliders;
+partial observation surfaces are not used as filled convex task colliders. Glass
+uses the existing task BSDF prior, with unmeasured optics.
+Cache keys include geometry, appearance, material and builder hashes so old assets
+cannot silently survive a generation change.</p>
+<p>Evaluation reports RGB MAE on common visible foreground and metric depth errors for
+opaque objects; transparency excludes depth. A low reprojection error on the source
+frame is not an independent accuracy result. Validate other times/views and retain
+MAE/P95/outliers. Measured surfaces/table geometry are locked during automatic
+refinement. Object-based robot-base translation is disabled by default; historical
+behaviour needs explicit <code class="docutils literal notranslate"><span class="pre">allow_object_based_base_refinement:</span> <span class="pre">true</span></code> in the scene.</p>
+<p>The refinement loop can fit table exposure with bounded steps and selects lower
+foreground RGB error among candidates within 0.01 of the best estimated silhouette
+IoU. That rule is a diagnostic optimization objective, never a physical task gate.
+See <a class="reference external" href="https://github.com/EDEM-AI/autoreal/blob/main/docs/real2sim/PROGRESS.md">PROGRESS.md (private repository)</a> for current calibration evidence, failures and videos.</p>
+</section>
+<section id="unattended-agent-goal">
+<h2>Unattended Agent goal<a class="headerlink" href="#unattended-agent-goal" title="Link to this heading">¶</a></h2>
+<p>Use <a class="reference external" href="https://github.com/EDEM-AI/autoreal/blob/main/docs/real2sim/AUTONOMOUS.md">AUTONOMOUS.md (private repository)</a> for the one-command Agent loop, checkpoint resume,
+bounded repair/watchdog behavior, native runtime checks and isolated Episode batches.
+The host checks held-out task fidelity and ordered physical predicates; completion of
+a tool or a rendered clip remains separate from full task acceptance.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="INTEGRATION.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Real2Sim integration with the common Harness</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../PIPER.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Physical Piper with the common research harness</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Piper Real2Sim in RoboSyn-RUA</a><ul>
+<li><a class="reference internal" href="#asset-selection-rule">Asset selection rule</a></li>
+<li><a class="reference internal" href="#architecture-and-merge-boundary">Architecture and merge boundary</a></li>
+<li><a class="reference internal" href="#verified-scope">Verified scope</a></li>
+<li><a class="reference internal" href="#runtime-setup">Runtime setup</a></li>
+<li><a class="reference internal" href="#local-cli">Local CLI</a></li>
+<li><a class="reference internal" href="#agent-harness">Agent Harness</a></li>
+<li><a class="reference internal" href="#full-scene-tools-and-cli">Full scene tools and CLI</a></li>
+<li><a class="reference internal" href="#remaining-validation-gates">Remaining validation gates</a></li>
+<li><a class="reference internal" href="#fidelity-checks-added-on-2026-11-06">Fidelity checks added on 2026-11-06</a></li>
+<li><a class="reference internal" href="#unattended-agent-goal">Unattended Agent goal</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=a233bf07"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/videos.js?v=2b3ed327"></script>
+    </body>
+</html>

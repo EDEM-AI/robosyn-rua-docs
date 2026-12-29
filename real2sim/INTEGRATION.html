@@ -1,0 +1,632 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Architecture" href="../ARCHITECTURE.html"><link rel="prev" title="Piper Real2Sim in RoboSyn-RUA" href="README.html">
+
+    <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>Real2Sim integration with the common Harness - RoboSyn-RUA</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/rua.css?v=57efeb7a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #155d83;
+  --color-brand-content: #075f8e;
+  --color-sidebar-background: #f4f7fa;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #78cbe9;
+  --color-brand-content: #78cbe9;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #78cbe9;
+  --color-brand-content: #78cbe9;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">RoboSyn-RUA</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">RoboSyn-RUA</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../first-run.html">First run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agent-tutorial.html">Build a controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SETUP.html">Installation and paths</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../controllers.html">Verify and replay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN.html">Run a RoboSyn experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GENSIM.html">GenSim Task1177</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER.html">Physical Piper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="README.html">Piper Real2Sim</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Real2Sim integration</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ARCHITECTURE.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN_RUA_RESEARCH_LOOP.html">Research loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../NATIVE_EXECUTION.html">Controller sandbox</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../benchmark.html">Results and videos</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../goals.html">Task goals</a><input aria-label="Toggle navigation of Task goals" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../goals/click_bell.html">Click Bell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/drawer_open_place.html">Drawer Open Place</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/handle_basket.html">Handle Basket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/item_assembly.html">Item Assembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/items_handover.html">Items Handover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/manipulate_pipette.html">Manipulate Pipette</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/mixer_operating.html">Mixer Operating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/sample_loading.html">Sample Loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/table_rearrangement.html">Table Rearrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/water_pouring.html">Water Pouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/task1177.html">GenSim Task1177</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../USAGE.html">Commands and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN_REFERENCE.html">RoboSyn reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN_MIGRATION.html">Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RELIABILITY_FIXES.html">Reliability and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TESTING_POLICY.html">Validation policy</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="real2sim-integration-with-the-common-harness">
+<h1>Real2Sim integration with the common Harness<a class="headerlink" href="#real2sim-integration-with-the-common-harness" title="Link to this heading">¶</a></h1>
+<p>The latest working source from <code class="docutils literal notranslate"><span class="pre">real2sim/piper</span></code>, including the asset-reuse and
+switch-integrity fixes, is integrated locally on <code class="docutils literal notranslate"><span class="pre">integration/real-sim-loop</span></code>.
+It preserves the current Piper driver, official joint ranges, RoboSyn backend and
+cross-session research memory. Original worktrees are unchanged.</p>
+<section id="complete-clickbell-research-workflow">
+<h2>Complete ClickBell research workflow<a class="headerlink" href="#complete-clickbell-research-workflow" title="Link to this heading">¶</a></h2>
+<p>The primary workflow is now <strong>fresh real RGB-D capture → Real2Sim reconstruction
+→ controller development in simulation → refinement on the real robot →
+verification with the frozen controller</strong>. <code class="docutils literal notranslate"><span class="pre">start_sim_piper.sh</span></code> remains a simulation-stage entry point and
+<code class="docutils literal notranslate"><span class="pre">run_real_candidate.py</span></code> remains a frozen replay/diagnostic tool; neither alone is
+the full research loop.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/RoboSyn-RUA"</span>
+./scripts/start_real_sim.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--settings<span class="w"> </span>runtime/real-sim-settings/click-bell.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--arm-real
+</pre></div>
+</div>
+<p>This operator command authorizes arming when the workflow reaches real research.
+Before that, capture is read-only and the Agent controls only simulation. The real
+backend waits for an operator scene reset, and later resets are manual too. Without
+<code class="docutils literal notranslate"><span class="pre">--arm-real</span></code>, use the existing <code class="docutils literal notranslate"><span class="pre">arm_robot.py</span></code> command for the printed REAL_SESSION.
+Existing hardware motion/feedback limits remain the backend’s responsibility.</p>
+<p>The loop uses the current trusted calibration in its own backend snapshot. It
+does not overwrite global settings. Capture, calibration, SceneBundle, simulation
+session and real session are linked in <code class="docutils literal notranslate"><span class="pre">loop.json</span></code> under the printed REAL_SIM_LOOP.
+Native button geometry/dynamics remain priors, not a measured digital twin.
+<code class="docutils literal notranslate"><span class="pre">examples/real-sim-click-bell.json</span></code> lists the portable settings fields; the runtime
+settings above contain this machine’s actual paths and no model credentials.</p>
+<p>Leave <code class="docutils literal notranslate"><span class="pre">native_library_path</span></code> empty to use the system NVIDIA libraries. The current
+host driver is 580.178.04; the earlier 580.173.02 override is obsolete. If a resumed
+loop still contains an override, the launcher probes it with <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> before
+applying it. Missing or incompatible overrides are skipped with a warning, and
+their inherited copies are removed from LD_LIBRARY_PATH. The simulator still
+performs its normal native initialization; this probe is not a rendering test.</p>
+<p>The simulation Agent creates/refines and submits a Controller through the common
+Harness. The exported code is copied to the real Agent’s
+<code class="docutils literal notranslate"><span class="pre">code/transferred_controller/</span></code>; the source package stays immutable. The real Agent
+reads <code class="docutils literal notranslate"><span class="pre">memory/CONTROLLER_HANDOFF.md</span></code>, observes the real scene, executes components
+or the program, diagnoses errors and edits that transferred Controller and its helpers. It can
+save partial results/failures, request scene resets, and try again. After real
+success it registers/rehearses the revised program and submits for two frozen
+formal trials, without a model making the individual motion decisions. Revised
+code, results and experience are retained; <code class="docutils literal notranslate"><span class="pre">real-controller/skill_package.json</span></code>
+is real-verified only when both real formal trials succeed. An unsuccessful formal
+result remains unverified and is not reported as a completed physical task.</p>
+<p>A handoff overrides the manual-solve-first workflow, including when
+<code class="docutils literal notranslate"><span class="pre">manual_success_confirmed</span></code> is false. <code class="docutils literal notranslate"><span class="pre">status.controller_handoff</span></code> identifies the
+source program and reports literal Piper tool references absent from the current
+contract as compatibility hints. The Agent tests compatible parts, records failures
+and adapts the transferred project before testing the whole program. Registration
+and execution retain the source package hashes and use
+<code class="docutils literal notranslate"><span class="pre">code/transferred_controller</span></code>; old unrelated bundles cannot become the transferred
+program’s formal submission. These provenance checks do not prove semantic reuse;
+the experiment trace and code revisions show what was actually tested and changed.
+Resuming refreshes handoff guidance without overwriting the Agent’s code edits.</p>
+<p>Simulation and real use one executable Controller revision, not two implementations
+with matching directory names. Registration records its parent revision and a diff
+against the immutable simulation baseline in <code class="docutils literal notranslate"><span class="pre">output/controller-revisions/</span></code>.
+For a simulation handoff, <code class="docutils literal notranslate"><span class="pre">rehearse</span></code> first runs the exact registered bytes twice
+through the original sim_piper configuration, without an Agent or model calls.
+Only a successful regression allows the real rehearsal to start; a failed source
+test leaves the real scene and its episode allowance untouched. Its report and
+run artifacts are retained for the Agent to diagnose and incrementally fix the
+shared program. Source simulator infrastructure failures can be retried without
+changing code; a deterministic task failure requires a revision or scene change.
+Changing the registered code or source scene/configuration invalidates the result.
+The formal workers and exported result retain that exact revision’s simulation
+receipt alongside real results. Historical frozen packages remain separate,
+immutable evidence; they are not separately maintained sim/real controllers.</p>
+<p>Normal Agent turns continue while exploration is open, without the old three-turn
+continuation cap. Provider failure retries, native step budgets and the configured
+20 exploration episodes per domain still apply. All stages use the RoboSyn-RUA
+harness and MCP tools. There is no second robot service or task-specific motion API.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Read-only capture + reconstruction + config preparation, with no model or motion.</span>
+./scripts/start_real_sim.sh<span class="w"> </span>--settings<span class="w"> </span>runtime/real-sim-settings/click-bell.json<span class="w"> </span>--prepare-only
+
+<span class="c1"># Continue the same loop from its checkpoint; keep completed capture/reconstruction.</span>
+./scripts/start_real_sim.sh<span class="w"> </span>--resume<span class="w"> </span>/path/printed/as/REAL_SIM_LOOP<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span><span class="w"> </span>--arm-real
+
+<span class="c1"># Continue a standalone simulation's successful frozen Controller on real hardware.</span>
+<span class="c1"># Reuses its EpisodeManifest, SceneBundle and program; no repeated sim research.</span>
+./scripts/start_real_sim.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--settings<span class="w"> </span>runtime/real-sim-settings/click-bell.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-sim-session<span class="w"> </span>/path/to/completed/sim-session<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span><span class="w"> </span>--arm-real
+
+<span class="c1"># Answer a reset request in another terminal, using the printed REAL_SESSION.</span>
+.venv/bin/python<span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_SESSION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scene-id<span class="w"> </span>click-bell-real-trial-1
+</pre></div>
+</div>
+<p>For a fresh reconstruction, start a new loop; a resumed loop preserves its input
+scene version and edited Agent workspaces. <code class="docutils literal notranslate"><span class="pre">--prepare-only</span></code> may open cameras/CAN
+for read-only feedback but sends no movement commands. A stopped/error stage stays
+at that checkpoint; the next resume does not silently recapture or discard code.
+With <code class="docutils literal notranslate"><span class="pre">--from-sim-session</span> <span class="pre">--prepare-only</span></code>, only the verified handoff and real-stage
+configuration are prepared: no cameras/CAN, model or simulator are opened. The
+source simulation remains immutable; current real calibration is saved separately.</p>
+<p>The earlier <code class="docutils literal notranslate"><span class="pre">20261110T125940Z_sim_piper_7f1f0a</span></code> startup failure was a simulator
+source-path propagation bug: the Frontend resets host PYTHONPATH, dropping the
+EmbodiChain source. Launchers now pass EMBODICHAIN_SOURCE separately and workers
+construct their own import paths. An actual Frontend/MCP/native-worker regression
+test exercises this route without a language-model call.</p>
+</section>
+<section id="connected-flow">
+<h2>Connected flow<a class="headerlink" href="#connected-flow" title="Link to this heading">¶</a></h2>
+<p>Recorded Piper RGB-D and telemetry → offline reconstruction episode → estimated
+scene and shared assets → kinematic or physics replay → fidelity/task reports.</p>
+<p><code class="docutils literal notranslate"><span class="pre">services/real2sim/benchmark.py</span></code> registers the offline service with the current
+Backend registry. It shares native Agent launchers, <code class="docutils literal notranslate"><span class="pre">Context</span></code>, MCP auditing,
+episode cleanup and persistent research memory. The workspace contains the current
+shared API plus the Real2Sim instructions, lessons and tools. Discovery and
+<code class="docutils literal notranslate"><span class="pre">--prepare-only</span></code> do not import simulator or hardware runtimes.</p>
+<p>Start an offline <code class="docutils literal notranslate"><span class="pre">start_episode</span></code> before reconstruction tools. Source recordings
+are read-only inputs; generated files live under this session’s
+<code class="docutils literal notranslate"><span class="pre">agent-workspace/output/real2sim</span></code>. Tool replies retain artifact paths so the next
+operation can consume the same version. Worker receipts keep logs and hashes.</p>
+<p>This service evaluates reconstruction acceptance separately from real robot task
+success. It has no physical movement, operator arming or robot-controller formal
+submission tools. It cannot replace an interactive simulated robot backend.</p>
+</section>
+<section id="commands">
+<h2>Commands<a class="headerlink" href="#commands" title="Link to this heading">¶</a></h2>
+<p>Use the existing shared host environment and separate simulation environment.
+The optional host dependency uses the same OpenCV distribution as physical Piper:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/host_env.sh
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-r<span class="w"> </span>requirements-real2sim.txt
+
+<span class="c1"># Local inspection: no model call and no GPU needed.</span>
+<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-root<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/real2sim/manual"</span><span class="w"> </span>inspect-recordings
+
+<span class="c1"># Prepare an autonomous Mixer reconstruction workspace; no model or simulator starts.</span>
+./scripts/start_real2sim.sh<span class="w"> </span>--settings<span class="w"> </span>/path/settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--manifest<span class="w"> </span>SESSION/recordings/RECORDING/manifest.json<span class="w"> </span>--prepare-only
+
+<span class="c1"># Run with the configured provider after choosing actual source/runtime paths.</span>
+./scripts/start_real2sim.sh<span class="w"> </span>--settings<span class="w"> </span>/path/settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--manifest<span class="w"> </span>SESSION/recordings/RECORDING/manifest.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">examples/real2sim.json</span></code> lists the required paths. Each existing simulator,
+Blender and model path can remain outside this checkout. <code class="docutils literal notranslate"><span class="pre">asset_library_root</span></code>
+selects shared generated assets; set it to the desired persistent data location.
+The autonomous Mixer goal still requires its measured observations and physics
+acceptance; the general intake/support-patch tools do not claim full reconstruction.</p>
+</section>
+<section id="clickbell-captured-scene-interactive-simulation-real-trial">
+<h2>ClickBell: captured scene → interactive simulation → real trial<a class="headerlink" href="#clickbell-captured-scene-interactive-simulation-real-trial" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">services/sim_piper</span></code> loads an observation-derived SceneBundle into the existing
+EmbodiChain CobotMagic model and native RoboSyn ClickBell physics. It reuses
+Piper’s public tool schemas, FK/IK, RGB-D publication and gripper helper; virtual
+devices replace CAN and RealSense. It is separate from the randomized RoboSyn
+benchmark and the offline Mixer reconstruction goal. No expert trajectory runs.</p>
+<p>The platform_1 scene starts from the current 2026-11-10 RGB-D capture and the new
+cam_high calibration. Wrist extrinsics keep their recorded older sources. The
+bell location and support plane are estimated from the images/depth; geometry
+and spring dynamics reuse native button assets as priors. This is not a measured
+digital twin. SceneBundle files, calibration and asset hashes pin the candidate.
+Unparented native Camera poses accept OpenCV axes and convert them internally;
+attached cameras require OpenGL local poses. The diagnostic compares actual
+sensor geometry with the shared Piper geometry to catch double conversion.</p>
+<p>The repository’s existing real-Piper controller remains an editable candidate
+under <code class="docutils literal notranslate"><span class="pre">code/prior_click_bell</span></code> in new simulation workspaces. The experiment Agent
+must diagnose its applicability and generate/refine its own perception, motion
+helpers and Controller. A right-wrist-only initial detector may require a new
+viewpoint when starting from home. Object poses, masks and button-joint state
+are not available as control inputs. Robot-base transforms are public geometry.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/RoboSyn-RUA"</span>
+
+<span class="c1"># Repeat the model-free native integration diagnostic (does not move hardware).</span>
+./scripts/start_sim_piper.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--settings<span class="w"> </span>runtime/sim-piper-scenes/click-bell-platform1-20261110-v3/runtime-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--doctor
+
+<span class="c1"># Launch DeepSeek research in the reconstructed scene.</span>
+./scripts/start_sim_piper.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--settings<span class="w"> </span>runtime/sim-piper-scenes/click-bell-platform1-20261110-v3/runtime-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span>
+</pre></div>
+</div>
+<p>The settings file names the separate simulator Python, source trees and optional
+native-library directory; it contains no credentials. Keep the venv interpreter
+path instead of resolving its symlink. The launcher prints the session root.
+Resume an interrupted run with the same settings plus <code class="docutils literal notranslate"><span class="pre">--resume</span> <span class="pre">/path/to/session</span></code>;
+this retains the Agent workspace, conversation, code, notes and experiment state.
+Research has no launcher wall/model-call cap; each native episode has 5000 steps
+and this first configuration has 20 exploration episodes. Reset starts the same
+captured layout. Two formal runs execute frozen code without an LLM. Repeated
+resets test repeatability in that layout, not generalization to new real scenes.</p>
+<p>After submission, the launcher exports <code class="docutils literal notranslate"><span class="pre">transfer-candidate/skill_package.json</span></code>
+and immutable <code class="docutils literal notranslate"><span class="pre">code/</span></code>. It records scene/controller/calibration versions and
+simulation results and explicitly marks real verification pending. A candidate,
+including unsuccessful simulation evidence, is searchable from real-Piper
+experience memory as <strong>unverified</strong>. It never widens physical permissions.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Optional manual export after a completed/resumed simulation session.</span>
+.venv/bin/python<span class="w"> </span>scripts/export_sim_piper_candidate.py<span class="w"> </span>--session<span class="w"> </span>/path/to/sim-session
+
+<span class="c1"># Prepare the physical frozen-code trial; no hardware connection or LLM call.</span>
+.venv/bin/python<span class="w"> </span>scripts/run_real_candidate.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--candidate<span class="w"> </span>/path/to/sim-session/transfer-candidate/skill_package.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backend-options<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/artifacts/config/piper_click_bell_right_workspace_candidate.json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--prepare-only
+
+<span class="c1"># Use the REAL_SESSION path printed above. These are operator-started steps.</span>
+.venv/bin/python<span class="w"> </span>scripts/realistic-env/arm_robot.py<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_SESSION</span><span class="s2">"</span><span class="w"> </span>arm
+.venv/bin/python<span class="w"> </span>scripts/run_real_candidate.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_SESSION</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>The physical trial requests a scene reset through the existing operator channel.
+Reply from another terminal with a unique scene identity, for example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.venv/bin/python<span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_SESSION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scene-id<span class="w"> </span>click-bell-real-validation-1
+</pre></div>
+</div>
+<p>The physical recording, MCP trace, commands and evaluator result remain attached
+to the trial. Real outcomes and failures enter the real experience store. A
+second operator reset can run the same frozen bundle again; only two successful
+real trials set <code class="docutils literal notranslate"><span class="pre">real_task_verified</span></code> in <code class="docutils literal notranslate"><span class="pre">real_verification_result.json</span></code>. This
+receipt is distinct from a library merge or generalization claim. Simulation
+native success uses 4.8 mm press displacement; real success follows the real
+task’s contact/visual evidence policy. Controller assessment is stored separately
+from native simulation truth. No full press or sim-to-real success should be
+inferred from the free-space diagnostic alone.</p>
+</section>
+<section id="local-verification-on-2026-11-10">
+<h2>Local verification on 2026-11-10<a class="headerlink" href="#local-verification-on-2026-11-10" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>174 reconstruction, memory and native-launch tests passed, plus two subtests.</p></li>
+<li><p>Full CPU regression: 1,122 passed, 21 skipped and the same 27 pre-existing failures;
+comparison with the main baseline found no new failures.</p></li>
+<li><p>The current service code imported a real Nov-04 Mixer recording with two arms
+and three cameras, fitted a support patch and generated its Blender assets.</p></li>
+<li><p>CUDA and the native Hybrid renderer initialized on the RTX 4090. A one-second,
+five-frame model replay completed through MCP; an additional diagnostic-camera
+replay completed through the CLI. Neither contains a full reconstructed Mixer
+interaction or proves task success. Real2Sim’s existing full-scene physics path
+retains its separate evaluation and unresolved physical-task conditions.</p></li>
+<li><p>Single-arm replay now uses the same explicit small-noise limit projection as
+the scene worker and records raw/projected values. Cached mesh resolution uses
+the configured package root; the original URDF and physical limits are unchanged.</p></li>
+</ul>
+<p>See <a class="reference external" href="https://github.com/EDEM-AI/autoreal/blob/main/docs/real2sim/evidence/20261110-harness-integration.json">the evidence summary (private repository)</a>. Local video,
+worker logs and JSON receipts are under <code class="docutils literal notranslate"><span class="pre">runtime/integration-tests/real2sim-20261110/</span></code>.
+The native tests used the already available matching NVIDIA user libraries described
+in <a class="reference external" href="https://github.com/EDEM-AI/autoreal/blob/main/docs/real2sim/AUTONOMOUS.md#%E6%9C%AC%E6%9C%BA%E4%B8%B4%E6%97%B6%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83">AUTONOMOUS.md (private repository)</a>; ordinary system NVML still has
+the recorded driver/library mismatch. No system driver was changed.</p>
+<p>The launcher prints <code class="docutils literal notranslate"><span class="pre">CONFIGURATION</span></code> and <code class="docutils literal notranslate"><span class="pre">WORKSPACE</span></code> paths. For an actual interrupted
+native Agent run, use <code class="docutils literal notranslate"><span class="pre">--resume</span> <span class="pre">/path/operator-input.json</span></code>. A prepare-only deployment
+has no Agent conversation to resume; start a fresh run after inspecting it.</p>
+</section>
+<section id="remaining-realsim-loop-work">
+<h2>Remaining Real–Sim loop work<a class="headerlink" href="#remaining-realsim-loop-work" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Interactive <code class="docutils literal notranslate"><span class="pre">sim_piper</span></code>: initialize/reset the reconstructed scene and accept new
+Agent-selected actions, instead of deriving actions from a real recording.</p></li>
+<li><p>Portable versioned <code class="docutils literal notranslate"><span class="pre">SceneBundle</span></code>/<code class="docutils literal notranslate"><span class="pre">EpisodeManifest</span></code> contracts across deployments;
+current scene/asset/recording JSON files retain their existing schemas and paths.</p></li>
+<li><p>Shared real/sim Piper control semantics and simulation-to-real Skill candidates.</p></li>
+<li><p>Record real validation of each candidate and measure reuse/token savings.</p></li>
+</ul>
+<p>Reconstruction metrics, a successful render or a replay are not evidence that a
+new autonomous manipulation policy has learned the task. Simulation evidence must
+remain distinguishable from real validation.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../ARCHITECTURE.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Architecture</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="README.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Piper Real2Sim in RoboSyn-RUA</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Real2Sim integration with the common Harness</a><ul>
+<li><a class="reference internal" href="#complete-clickbell-research-workflow">Complete ClickBell research workflow</a></li>
+<li><a class="reference internal" href="#connected-flow">Connected flow</a></li>
+<li><a class="reference internal" href="#commands">Commands</a></li>
+<li><a class="reference internal" href="#clickbell-captured-scene-interactive-simulation-real-trial">ClickBell: captured scene → interactive simulation → real trial</a></li>
+<li><a class="reference internal" href="#local-verification-on-2026-11-10">Local verification on 2026-11-10</a></li>
+<li><a class="reference internal" href="#remaining-realsim-loop-work">Remaining Real–Sim loop work</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=a233bf07"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/videos.js?v=2b3ed327"></script>
+    </body>
+</html>
