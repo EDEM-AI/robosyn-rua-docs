@@ -308,33 +308,34 @@ new scenes and records what the robot actually achieved.</p>
 <p>The documentation, videos, results and frozen controllers are public. Running the simulator
 or building a new controller requires access to the private RoboSyn-RUA source repository.</p>
 <p><img alt="RoboSyn-RUA connects the research agent, robot interface, simulation and physical deployment." src="_images/RoboSyn-RUA.svg" /></p>
+<p><a id="environments"></a></p>
+<p><a id="working-with-piper"></a></p>
 <section id="getting-started">
 <h2>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">¶</a></h2>
-<p>Choose a starting point based on the equipment and time you have.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Goal</p></th>
-<th class="head"><p>What you need</p></th>
-<th class="head"><p>Start here</p></th>
+<tr class="row-odd"><th class="head"><p>Environment</p></th>
+<th class="head"><p>Install</p></th>
+<th class="head"><p>Run</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Review the benchmark</p></td>
-<td><p>A browser</p></td>
-<td><p><a class="reference internal" href="benchmark.html"><span class="std std-doc">Watch the ten recordings and inspect scores</span></a></p></td>
+<tr class="row-even"><td><p>Physical robot · Piper</p></td>
+<td><p><a class="reference internal" href="PIPER.html#linux-installation"><span class="std std-ref">Piper setup</span></a></p></td>
+<td><p><a class="reference internal" href="PIPER.html#create-a-read-only-trial-first"><span class="std std-ref">Start a read-only session</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Check the submissions</p></td>
-<td><p>Python 3.12 and the ZIP</p></td>
-<td><p><a class="reference internal" href="controllers.html#download"><span class="std std-ref">Verify all ten frozen packages</span></a></p></td>
+<tr class="row-odd"><td><p>Simulation · RoboSynChallenge</p></td>
+<td><p><a class="reference internal" href="ROBOSYN.html#linux-setup"><span class="std std-ref">Simulator setup</span></a></p></td>
+<td><p><a class="reference internal" href="ROBOSYN.html#verify-and-run"><span class="std std-ref">Run an experiment</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Run a controller</p></td>
-<td><p>A Linux host with an NVIDIA GPU</p></td>
-<td><p><a class="reference internal" href="first-run.html"><span class="std std-doc">Press a bell with no model calls</span></a></p></td>
+<tr class="row-even"><td><p>Simulation · EmbodiChain GenSim</p></td>
+<td><p><a class="reference internal" href="ROBOSYN.html#shared-simulator-preview"><span class="std std-ref">Shared simulator setup</span></a></p></td>
+<td><p><a class="reference internal" href="GENSIM.html#gpu-host-setup"><span class="std std-ref">Run a task</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Research a new solution</p></td>
-<td><p>A working simulator and a configured model provider</p></td>
-<td><p><a class="reference internal" href="agent-tutorial.html"><span class="std std-doc">Build and evaluate a staged controller</span></a></p></td>
+<tr class="row-odd"><td><p>Real2Sim</p></td>
+<td><p><a class="reference internal" href="real2sim/README.html#runtime-setup"><span class="std std-ref">Runtime setup</span></a></p></td>
+<td><p><a class="reference internal" href="real2sim/README.html#local-cli"><span class="std std-ref">Reconstruction</span></a> · <a class="reference internal" href="real2sim/INTEGRATION.html#interactive-simulation"><span class="std std-ref">Simulation</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -355,52 +356,6 @@ live model calls. RoboSynChallenge supplies the final verdict for each episode.<
 </ol>
 <p>See the <a class="reference internal" href="ARCHITECTURE.html"><span class="std std-doc">architecture</span></a> for process boundaries and the
 <a class="reference internal" href="ROBOSYN_RUA_RESEARCH_LOOP.html"><span class="std std-doc">research loop</span></a> for checkpoints and shared memory.</p>
-</section>
-<section id="environments">
-<h2>Environments<a class="headerlink" href="#environments" title="Link to this heading">¶</a></h2>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Environment</p></th>
-<th class="head"><p>What you can do</p></th>
-<th class="head"><p>Guide</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>RoboSynChallenge</p></td>
-<td><p>Explore, rehearse and score ten manipulation tasks</p></td>
-<td><p><a class="reference internal" href="ROBOSYN.html"><span class="std std-doc">Setup and task catalog</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>EmbodiChain GenSim</p></td>
-<td><p>Run Task1177 from its external deployment bundle</p></td>
-<td><p><a class="reference internal" href="GENSIM.html"><span class="std std-doc">Bundle and scoring requirements</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Dual-arm Piper</p></td>
-<td><p>Inspect the robot and its camera streams</p></td>
-<td><p><a class="reference internal" href="PIPER.html#create-a-read-only-trial-first"><span class="std std-ref">Read-only trial</span></a> · <a class="reference internal" href="PIPER_CAMERAS.html"><span class="std std-doc">Cameras</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Piper Real2Sim</p></td>
-<td><p>Reconstruct a recorded scene and test it in simulation</p></td>
-<td><p><a class="reference internal" href="real2sim/README.html#runtime-setup"><span class="std std-ref">Reconstruction</span></a> · <a class="reference internal" href="real2sim/AUTONOMOUS.html"><span class="std std-doc">Autonomous research</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>RoboSyn-RUA pins simulator versions for each workflow. Use the
-<a class="reference internal" href="ROBOSYN.html#linux-setup"><span class="std std-ref">project setup</span></a> for this checkout. The upstream
-<a class="reference external" href="https://dexforce.github.io/EmbodiChain/main/index.html">EmbodiChain documentation</a>
-covers simulation concepts and additional tasks.</p>
-</section>
-<section id="working-with-piper">
-<h2>Working with Piper<a class="headerlink" href="#working-with-piper" title="Link to this heading">¶</a></h2>
-<p>For a physical robot, review the <a class="reference internal" href="PIPER_BRINGUP.html"><span class="std std-doc">bring-up checklist</span></a>
-and <a class="reference internal" href="PIPER_STOP_AND_HOLD.html"><span class="std std-doc">stop, hold and recovery procedures</span></a> with the
-operator. The <a class="reference internal" href="PIPER_MINIMUM_MOTION_TEST.html"><span class="std std-doc">minimum motion test</span></a> describes
-what evidence an operator needs before enabling <a class="reference internal" href="PIPER_AGENT_MOTION.html"><span class="std std-doc">agent motion</span></a>.</p>
-<p>For recorded data, start with <a class="reference internal" href="real2sim/README.html"><span class="std std-doc">scene reconstruction</span></a>.
-Use <a class="reference internal" href="real2sim/TROUBLESHOOTING.html"><span class="std std-doc">Real2Sim troubleshooting</span></a> to investigate
-grasp failures or check whether a switch moved because of physical contact.
-The <a class="reference internal" href="real2sim/INTEGRATION.html"><span class="std std-doc">integration guide</span></a> covers handoffs between stages.</p>
 </section>
 <section id="results-and-resources">
 <h2>Results and resources<a class="headerlink" href="#results-and-resources" title="Link to this heading">¶</a></h2>
@@ -503,8 +458,6 @@ with a fresh output directory.</p>
 <li><a class="reference internal" href="#">RoboSyn-RUA</a><ul>
 <li><a class="reference internal" href="#getting-started">Getting started</a></li>
 <li><a class="reference internal" href="#how-the-research-loop-works">How the research loop works</a></li>
-<li><a class="reference internal" href="#environments">Environments</a></li>
-<li><a class="reference internal" href="#working-with-piper">Working with Piper</a></li>
 <li><a class="reference internal" href="#results-and-resources">Results and resources</a></li>
 <li><a class="reference internal" href="#developer-guide">Developer Guide</a></li>
 <li><a class="reference internal" href="#build-the-documentation">Build the documentation</a><ul>
