@@ -16,6 +16,9 @@ Simulation and agent research require the private source repository.
 [Watch all ten tasks](https://edem-ai.github.io/robosyn-rua-docs/benchmark.html) ·
 [Download frozen controllers](https://edem-ai.github.io/robosyn-rua-docs/downloads/robosyn-644.zip)
 
+The [Developer Guide](https://edem-ai.github.io/robosyn-rua-docs/#developer-guide)
+covers agent skills, launch scripts and local tests.
+
 This repository hosts the rendered site and public downloads. The private
 framework repository syncs changes here automatically. Make documentation
 edits in the framework repository so the next deployment preserves them.

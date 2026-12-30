@@ -251,6 +251,12 @@
 </ul>
 </li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="developer/skills.html">Agent skills</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer/scripts.html">Script guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer/testing.html">Tests and validation</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="USAGE.html">Commands and sessions</a></li>
@@ -424,13 +430,13 @@ success checks. Trial/scene metadata stays outside the controller observations.<
 <section id="skills-memory-and-checks">
 <h2>Skills, memory and checks<a class="headerlink" href="#skills-memory-and-checks" title="Link to this heading">¶</a></h2>
 <p>Piper control and depth-perception implementations originate from the physical
-Piper code on main (<code class="docutils literal notranslate"><span class="pre">f1cd4fb</span></code>). The shared research skills retain their original RAX provenance. Piper task skills are selected by task and capability; they do not enter
-RoboSyn workspaces. <code class="docutils literal notranslate"><span class="pre">piper-motion-programs</span></code> describes physical execution while the
+Piper code on main (<code class="docutils literal notranslate"><span class="pre">f1cd4fb</span></code>). The shared research skills retain their original RAX provenance. The <a class="reference internal" href="developer/skills.html#layer-order"><span class="std std-ref">workspace builder</span></a> selects
+Piper skills by task and capability and excludes them from RoboSyn workspaces. <code class="docutils literal notranslate"><span class="pre">piper-motion-programs</span></code> describes physical execution while the
 common <code class="docutils literal notranslate"><span class="pre">autonomous-control</span></code> describes controller registration and rehearsal.
 Piper’s executable skill library lives under <code class="docutils literal notranslate"><span class="pre">$ROBOSYN_RUA_ARTIFACT_ROOT/skill-library/piper</span></code>;
 per-session research memory and controllers live in <code class="docutils literal notranslate"><span class="pre">agent-workspace</span></code>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_unified_backends.py'</span>
-bash<span class="w"> </span>scripts/simulation-env/robosyn.sh<span class="w"> </span><span class="nb">test</span>
+env<span class="w"> </span>-u<span class="w"> </span>ROBOSYN_SOURCE<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_robosyn*.py'</span>
 <span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/render_workspaces.py<span class="w"> </span>--check<span class="w"> </span>local_tests/goldens/workspaces.json
 </pre></div>
 </div>

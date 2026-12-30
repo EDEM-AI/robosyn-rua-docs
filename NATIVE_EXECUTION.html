@@ -251,6 +251,12 @@
 </ul>
 </li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="developer/skills.html">Agent skills</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer/scripts.html">Script guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer/testing.html">Tests and validation</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="USAGE.html">Commands and sessions</a></li>
@@ -306,30 +312,35 @@ in the frozen runtime digest. Re-register/rehearse controllers in fresh sessions
 after this runtime API update; old frozen bundles must not silently use a new SDK.</p>
 <section id="apply-the-source-update-on-linux">
 <h2>Apply the source update on Linux<a class="headerlink" href="#apply-the-source-update-on-linux" title="Link to this heading">¶</a></h2>
-<p>Stop existing research jobs before updating their source. Extract the supplied
-source archive in the RoboSyn-RUA checkout, then run:</p>
+<p>Stop existing research jobs before updating their source. From the updated
+RoboSyn-RUA checkout, load the runtime paths and host environment.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/simulation-env/robosyn_env.sh
-bash<span class="w"> </span>scripts/maintenance/finish_native_update.sh
-bash<span class="w"> </span>scripts/simulation-env/robosyn.sh<span class="w"> </span><span class="nb">test</span>
-<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_native_execution.py'</span>
-<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_unified_backends.py'</span>
-<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_binary_scores.py'</span>
-<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>scripts/validation/render_workspaces.py<span class="w"> </span>--check<span class="w"> </span>local_tests/goldens/workspaces.json
-bash<span class="w"> </span>scripts/simulation-env/robosyn.sh<span class="w"> </span>check-runtime
+<span class="nb">source</span><span class="w"> </span>scripts/host_env.sh
 </pre></div>
 </div>
-<p>Expected: 21 + 6 + 11 + 10 tests pass, workspace comparison says identical, and
-check-runtime prints PASS. The real sandbox probe needs Linux and bwrap on PATH;
-it uses no robot, simulator or model key. It tests controller MCP, Piper helper
-imports, output capture, private-file isolation and lack of network access.
-Then run the usual simulator doctor and launch a fresh research session.</p>
-<p>Obsolete container sources/tests listed in scripts/maintenance/native-update-removals.txt
-are moved to runtime/source-backups, not deleted from backup. Environments,
-credentials, simulator sources and experiment recordings are outside the update.</p>
-<p>Local validation used existing Mac tools only: the 48 unit/mock checks, ten
-rendered workspace cases, source parsing and shell syntax checks. The inherited
-pytest suite and the real Linux bubblewrap probe were not run locally. No local
-packages were installed, and no hardware or server connection was used.</p>
+<p>For a one-time migration from Docker, review the list of obsolete files in
+<code class="docutils literal notranslate"><span class="pre">scripts/maintenance/native-update-removals.txt</span></code>. Running
+<code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">scripts/maintenance/finish_native_update.sh</span></code> moves the listed files
+into a backup under <code class="docutils literal notranslate"><span class="pre">$ROBOSYN_RUA_RUNTIME_ROOT/source-backups</span></code>. Skip this step
+if the host already uses native execution.</p>
+<p>Run the following checks in the same shell.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>env<span class="w"> </span>-u<span class="w"> </span>ROBOSYN_SOURCE<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_robosyn*.py'</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_native_execution.py'</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_unified_backends.py'</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_binary_scores.py'</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/render_workspaces.py<span class="w"> </span>--check<span class="w"> </span>local_tests/goldens/workspaces.json
+bash<span class="w"> </span>scripts/doctor.sh
+</pre></div>
+</div>
+<p>Check the unit test summary for failures. The
+<a class="reference internal" href="developer/testing.html#check-the-robosyn-backend"><span class="std std-ref">host-only RoboSyn tests</span></a>
+skip the optional upstream comparison. The workspace comparison should report
+<code class="docutils literal notranslate"><span class="pre">identical</span></code> and the sandbox probe should print <code class="docutils literal notranslate"><span class="pre">PASS</span></code>. The probe needs Linux
+and bubblewrap on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. It checks controller MCP, Piper helper imports,
+output capture, private-file isolation and network isolation without using a
+robot, simulator or model key.</p>
+<p>Follow the <a class="reference internal" href="developer/scripts.html#check-a-robosyn-installation"><span class="std std-ref">simulator checks</span></a>
+before launching a fresh research session.</p>
 </section>
 </section>
 

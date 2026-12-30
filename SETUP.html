@@ -251,6 +251,12 @@
 </ul>
 </li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="developer/skills.html">Agent skills</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer/scripts.html">Script guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer/testing.html">Tests and validation</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="USAGE.html">Commands and sessions</a></li>
@@ -317,9 +323,11 @@ imageio/ffmpeg, SciPy and pytest, pinned in <code class="docutils literal notran
 in its own Python 3.11 environment. Native simulator packages never load in the
 host interpreter. Agent programs and frozen controllers use native Python inside bubblewrap (no Docker image). They run in an offline sandbox without simulator
 source, object state or a GPU.</p>
-<p>Run <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">scripts/simulation-env/robosyn.sh</span> <span class="pre">test</span></code> for backend CPU checks, then
-<code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">scripts/simulation-env/robosyn.sh</span> <span class="pre">check</span></code> for native camera/geometry/control verification.
-A passing check does not imply a controller has solved the task.</p>
+<p>Start with the <a class="reference internal" href="developer/testing.html#check-the-robosyn-backend"><span class="std std-ref">host-only RoboSyn tests</span></a>.
+The <code class="docutils literal notranslate"><span class="pre">robosyn.sh</span> <span class="pre">test</span></code> wrapper sets <code class="docutils literal notranslate"><span class="pre">ROBOSYN_SOURCE</span></code>, which also enables a
+comparison with the upstream runner and requires simulator dependencies.
+On a configured GPU host, follow the <a class="reference internal" href="developer/scripts.html#check-a-robosyn-installation"><span class="std std-ref">script guide</span></a>
+to verify native camera observations and control. Task success requires a separate evaluation.</p>
 </section>
 
         </article>

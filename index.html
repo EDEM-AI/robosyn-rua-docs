@@ -251,6 +251,12 @@
 </ul>
 </li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="developer/skills.html">Agent skills</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer/scripts.html">Script guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer/testing.html">Tests and validation</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="USAGE.html">Commands and sessions</a></li>
@@ -407,6 +413,15 @@ native verdict. <a class="reference internal" href="benchmark.html"><span class=
 <p>RoboSyn-RUA is built on <a class="reference external" href="https://github.com/robot-agent-exploration/rax">RAX</a>.
 See the <a class="reference download internal" download="" href="LICENSE"><code class="xref download docutils literal notranslate"><span class="pre">Apache</span> <span class="pre">2.0</span> <span class="pre">license</span></code></a> and <a class="reference download internal" download="" href="NOTICE"><code class="xref download docutils literal notranslate"><span class="pre">upstream</span> <span class="pre">attribution</span></code></a>.</p>
 </section>
+<section id="developer-guide">
+<h2>Developer Guide<a class="headerlink" href="#developer-guide" title="Link to this heading">¶</a></h2>
+<p>The guides are public. To run the commands, use a checkout of RoboSyn-RUA.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="developer/skills.html"><span class="std std-doc">Agent skills</span></a> explains how the workspace selects skills for a task, robot and observation profile.</p></li>
+<li><p><a class="reference internal" href="developer/scripts.html"><span class="std std-doc">Script guide</span></a> lists launchers and identifies which commands use a GPU, a model provider or physical hardware.</p></li>
+<li><p><a class="reference internal" href="developer/testing.html"><span class="std std-doc">Tests and validation</span></a> shows how to reproduce CI locally and choose additional checks for a change.</p></li>
+</ul>
+</section>
 <section id="build-the-documentation">
 <h2>Build the documentation<a class="headerlink" href="#build-the-documentation" title="Link to this heading">¶</a></h2>
 <p>Every push to the framework’s <code class="docutils literal notranslate"><span class="pre">main</span></code> branch rebuilds this site. The
@@ -423,6 +438,8 @@ with a fresh output directory.</p>
 .venv-docs/bin/python<span class="w"> </span>docs/build.py<span class="w"> </span>build/docs
 .venv-docs/bin/python<span class="w"> </span>docs/build_public.py<span class="w"> </span>build/public
 </pre></div>
+</div>
+<div class="toctree-wrapper compound">
 </div>
 <div class="toctree-wrapper compound">
 </div>
@@ -489,6 +506,7 @@ with a fresh output directory.</p>
 <li><a class="reference internal" href="#environments">Environments</a></li>
 <li><a class="reference internal" href="#working-with-piper">Working with Piper</a></li>
 <li><a class="reference internal" href="#results-and-resources">Results and resources</a></li>
+<li><a class="reference internal" href="#developer-guide">Developer Guide</a></li>
 <li><a class="reference internal" href="#build-the-documentation">Build the documentation</a><ul>
 </ul>
 </li>

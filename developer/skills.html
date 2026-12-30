@@ -1,0 +1,578 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Script guide" href="scripts.html"><link rel="prev" title="Task1177 experiment" href="../goals/task1177.html">
+
+    <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>Agent skills - RoboSyn-RUA</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/rua.css?v=57efeb7a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #155d83;
+  --color-brand-content: #075f8e;
+  --color-sidebar-background: #f4f7fa;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #78cbe9;
+  --color-brand-content: #78cbe9;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #78cbe9;
+  --color-brand-content: #78cbe9;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">RoboSyn-RUA</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">RoboSyn-RUA</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../first-run.html">First run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agent-tutorial.html">Build a controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SETUP.html">Installation and paths</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ARCHITECTURE.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN_RUA_RESEARCH_LOOP.html">Research loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../NATIVE_EXECUTION.html">Controller sandbox</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN.html">RoboSynChallenge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../controllers.html">Verify and replay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GENSIM.html">GenSim Task1177</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physical robots</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER.html">Piper setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER_BRINGUP.html">Bring-up checklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER_CAMERAS.html">Cameras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER_STOP_AND_HOLD.html">Stop, hold and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER_MINIMUM_MOTION_TEST.html">Minimum motion test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER_AGENT_MOTION.html">Agent motion</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Real2Sim</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../real2sim/README.html">Scene reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../real2sim/AUTONOMOUS.html">Autonomous research</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../real2sim/INTEGRATION.html">Harness integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../real2sim/TROUBLESHOOTING.html">Troubleshooting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../benchmark.html">Results and videos</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../goals.html">Task goals</a><input aria-label="Toggle navigation of Task goals" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../goals/click_bell.html">Click Bell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/drawer_open_place.html">Drawer Open Place</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/handle_basket.html">Handle Basket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/item_assembly.html">Item Assembly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/items_handover.html">Items Handover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/manipulate_pipette.html">Manipulate Pipette</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/mixer_operating.html">Mixer Operating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/sample_loading.html">Sample Loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/table_rearrangement.html">Table Rearrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/water_pouring.html">Water Pouring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../goals/task1177.html">GenSim Task1177</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Agent skills</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scripts.html">Script guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Tests and validation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../USAGE.html">Commands and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN_REFERENCE.html">RoboSyn reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN_MIGRATION.html">Migration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RELIABILITY_FIXES.html">Reliability and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TESTING_POLICY.html">Validation policy</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="agent-skills">
+<h1>Agent skills<a class="headerlink" href="#agent-skills" title="Link to this heading">¶</a></h1>
+<p>A skill is a set of instructions the research agent can read during a session.
+Edit its source under <code class="docutils literal notranslate"><span class="pre">agent_skills/</span></code>. The workspace builder selects and renders
+those instructions into <code class="docutils literal notranslate"><span class="pre">.agents/skills/&lt;name&gt;/SKILL.md</span></code> for each new session.
+Claude Code reads the same files through a <code class="docutils literal notranslate"><span class="pre">.claude/skills</span></code> link.</p>
+<p>The task description lives in <code class="docutils literal notranslate"><span class="pre">TASK.md</span></code>. The session’s <code class="docutils literal notranslate"><span class="pre">MCP_CONTRACT.json</span></code>
+lists the available tools. Editing a skill grants no new tool permissions.
+Physical Piper also has a separate <code class="docutils literal notranslate"><span class="pre">skill-library/</span></code> for reusable executable code.</p>
+<p>RoboSyn-RUA builds on research methods from RAX. The RoboSyn joint-control
+and localization instructions describe the RoboSynChallenge interface.</p>
+<section id="trace-a-skill-from-source-to-workspace">
+<h2>Trace a skill from source to workspace<a class="headerlink" href="#trace-a-skill-from-source-to-workspace" title="Link to this heading">¶</a></h2>
+<p>For example, a RoboSynChallenge agent reads
+<code class="docutils literal notranslate"><span class="pre">.agents/skills/object-localization/SKILL.md</span></code> in both camera profiles.
+The profile determines which source supplies the file.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile</p></th>
+<th class="head"><p>Source under <code class="docutils literal notranslate"><span class="pre">agent_skills/</span></code></p></th>
+<th class="head"><p>Guidance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rgbd</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">perception/depth-robosyn/object-localization/</span></code></p></td>
+<td><p>Use depth, calibration and projection tools to estimate position.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rgb-only</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">perception/rgb-only-robosyn/object-localization/</span></code></p></td>
+<td><p>Use image feedback and account for uncertain depth.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">robot-interface</span></code> skill comes from <code class="docutils literal notranslate"><span class="pre">control/robosyn/</span></code> in both cases.
+It explains measured joints, absolute joint targets, gripper calibration and
+tracking errors. See the <a class="reference internal" href="../ROBOSYN_REFERENCE.html#public-rgb-d-contract"><span class="std std-ref">RoboSyn reference</span></a>
+for the observation contract.</p>
+</section>
+<section id="layer-order">
+<h2>Layer order<a class="headerlink" href="#layer-order" title="Link to this heading">¶</a></h2>
+<p>The standard research workspace starts from <code class="docutils literal notranslate"><span class="pre">auto_research_agent/</span></code>.
+<code class="docutils literal notranslate"><span class="pre">SKILL_LAYERS</span></code> in <code class="docutils literal notranslate"><span class="pre">services/workspace/recipes.py</span></code> defines the following order.
+The builder skips missing directories. When layers contain a skill with the
+same name, later files replace earlier files at the same path. Other files
+in that skill remain available.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer under <code class="docutils literal notranslate"><span class="pre">agent_skills/</span></code></p></th>
+<th class="head"><p>What it contributes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">task/</span></code></p></td>
+<td><p>Manual control, demonstration guidance and experience memory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coordination/</span></code></p></td>
+<td><p>Multiple environments and subagent coordination</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perception/common/</span></code></p></td>
+<td><p>Object segmentation and wrist camera inspection</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perception/&lt;mode&gt;/</span></code>, then <code class="docutils literal notranslate"><span class="pre">perception/&lt;mode&gt;-&lt;robot&gt;/</span></code></p></td>
+<td><p>Shared and robot-specific instructions for depth, RGB-only or state-only observations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">control/common/</span></code>, then <code class="docutils literal notranslate"><span class="pre">control/&lt;robot&gt;/</span></code></p></td>
+<td><p>Robot interface, motion and grasping guidance</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">auto-research/</span></code></p></td>
+<td><p>Autonomous control, optional external perception, handoff and formal-episode variants</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">method/</span></code></p></td>
+<td><p>Research methods when the backend enables <code class="docutils literal notranslate"><span class="pre">method_skills</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Task-specific layer</p></td>
+<td><p>Extra guidance selected by the task, such as <code class="docutils literal notranslate"><span class="pre">task-specific/piper/piper_click_bell/</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Setup.axes()</span></code> in <code class="docutils literal notranslate"><span class="pre">services/workspace/setup.py</span></code> resolves these paths using
+the observation profile, the backend registry in <code class="docutils literal notranslate"><span class="pre">services/benchmarks.py</span></code>
+and task settings. The <a class="reference internal" href="../ARCHITECTURE.html#shared-research-harness"><span class="std std-ref">architecture guide</span></a>
+explains how the backends share the research harness. Both physical
+and simulated Piper use the <code class="docutils literal notranslate"><span class="pre">piper</span></code> robot layer. Physical Piper also selects
+task-specific instructions for Click Bell or Mixer Operating.</p>
+<p><a class="reference internal" href="../real2sim/README.html"><span class="std std-doc">Offline Real2Sim</span></a> has a separate recipe. It adds
+the <code class="docutils literal notranslate"><span class="pre">real2sim_agent/</span></code> template to the shared base and uses the <code class="docutils literal notranslate"><span class="pre">real2sim/</span></code> and
+<code class="docutils literal notranslate"><span class="pre">auto-research/</span></code> layers. It omits autonomous control and transfer handoff.</p>
+</section>
+<section id="what-the-agent-receives">
+<h2>What the agent receives<a class="headerlink" href="#what-the-agent-receives" title="Link to this heading">¶</a></h2>
+<p>The builder in <code class="docutils literal notranslate"><span class="pre">services/workspace/build.py</span></code> filters the selected layers
+according to the role and the available tools.</p>
+<ul class="simple">
+<li><p>A single environment omits <code class="docutils literal notranslate"><span class="pre">multi-env-exploration</span></code>. A zero subagent cap
+omits <code class="docutils literal notranslate"><span class="pre">multi-agent-exploration</span></code>. Demonstration guidance requires supplied
+demonstrations, and <code class="docutils literal notranslate"><span class="pre">gemini</span></code> requires external perception.</p></li>
+<li><p>Wrist inspection requires a wrist camera and an image profile. Physical
+Piper also requires the <code class="docutils literal notranslate"><span class="pre">piper_execute_plan</span></code> tool for this skill.</p></li>
+<li><p>An explorer with <code class="docutils literal notranslate"><span class="pre">--write-handoff</span> <span class="pre">on</span></code> receives <code class="docutils literal notranslate"><span class="pre">transfer-handoff</span></code>. An
+explorer preparing live evaluation copies also receives it when those
+copies inherit <code class="docutils literal notranslate"><span class="pre">handoff/</span></code>. Live evaluation skips controller rehearsal.</p></li>
+<li><p>A live formal copy plays one held-out episode. It uses <code class="docutils literal notranslate"><span class="pre">FORMAL_AGENTS.md</span></code>
+as <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> and replaces matching skill files with their
+<code class="docutils literal notranslate"><span class="pre">*.formal-episode.md</span></code> variants. The builder removes handoff, several
+multi-episode research methods, memory format and pose record references.</p></li>
+<li><p>Only Codex retains skill metadata in <code class="docutils literal notranslate"><span class="pre">agents/openai.yaml</span></code>.</p></li>
+</ul>
+<p>For a specific session, inspect <code class="docutils literal notranslate"><span class="pre">agent-workspace/.agents/skills/</span></code>. The host
+records the recipe, options, file hashes and shared text blocks in
+<code class="docutils literal notranslate"><span class="pre">workspace-manifest.json</span></code> at the session root.</p>
+</section>
+<section id="edit-a-skill">
+<h2>Edit a skill<a class="headerlink" href="#edit-a-skill" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Choose the narrowest applicable layer. Put shared research practices such
+as measuring success, testing regressions and managing the episode budget in
+<code class="docutils literal notranslate"><span class="pre">method/</span></code>. Put robot-specific motion guidance in <code class="docutils literal notranslate"><span class="pre">control/&lt;robot&gt;/</span></code>.</p></li>
+<li><p>Use a lowercase, hyphenated directory name. The <code class="docutils literal notranslate"><span class="pre">name</span></code> field in the
+<code class="docutils literal notranslate"><span class="pre">SKILL.md</span></code> front matter must match the directory.</p></li>
+<li><p>Use Jinja conditions for text that depends on session capabilities.
+Put each statement on its own line. The renderer in
+<code class="docutils literal notranslate"><span class="pre">services/workspace/templates.py</span></code> rejects undefined names.</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{% if camera_geometry %}
+Check depth validity before projecting a pixel.
+{% else %}
+Use the observations available in this session.
+{% endif %}
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Setup.context()</span></code> supplies the template variables. Common groups include the
+following.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variables</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">benchmark</span></code>, <code class="docutils literal notranslate"><span class="pre">robot</span></code>, <code class="docutils literal notranslate"><span class="pre">robot_tool_names</span></code></p></td>
+<td><p>Backend, robot facts and available robot tools</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">agent_cli</span></code>, <code class="docutils literal notranslate"><span class="pre">phase</span></code></p></td>
+<td><p>Selected CLI (<code class="docutils literal notranslate"><span class="pre">codex</span></code>, <code class="docutils literal notranslate"><span class="pre">claude</span></code>, <code class="docutils literal notranslate"><span class="pre">dsh</span></code> or <code class="docutils literal notranslate"><span class="pre">kimi</span></code>) and execution phase</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">observation_profile</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_geometry</span></code>, <code class="docutils literal notranslate"><span class="pre">wrist_cameras</span></code></p></td>
+<td><p>Sensor profile and usable camera capabilities</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">environments</span></code>, <code class="docutils literal notranslate"><span class="pre">multi_env</span></code>, <code class="docutils literal notranslate"><span class="pre">subagent_cap</span></code>, <code class="docutils literal notranslate"><span class="pre">shared_env_subagents</span></code></p></td>
+<td><p>Environment count and coordination model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">agent_formal</span></code>, <code class="docutils literal notranslate"><span class="pre">formal_episode</span></code></p></td>
+<td><p>Exploration for live evaluation and the single-episode copy, respectively</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">handoff</span></code>, <code class="docutils literal notranslate"><span class="pre">carries_handoff</span></code></p></td>
+<td><p>Explicit handoff request and whether live copies inherit the handoff directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">demonstrations</span></code>, <code class="docutils literal notranslate"><span class="pre">demonstration_kind</span></code>, <code class="docutils literal notranslate"><span class="pre">one_demonstration_image</span></code></p></td>
+<td><p>Available visual examples</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">expert_demonstrations</span></code>, <code class="docutils literal notranslate"><span class="pre">expert_recordings</span></code>, <code class="docutils literal notranslate"><span class="pre">expert_camera_only</span></code></p></td>
+<td><p>Expert episode counts and content</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">method_skills</span></code>, <code class="docutils literal notranslate"><span class="pre">partial_credit</span></code>, <code class="docutils literal notranslate"><span class="pre">graded_score</span></code>, <code class="docutils literal notranslate"><span class="pre">wall_limit</span></code></p></td>
+<td><p>Backend research, scoring and timing settings</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Shared passages are registered in <code class="docutils literal notranslate"><span class="pre">agent_blocks/blocks.toml</span></code>. Include one with
+<code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">block(&quot;session.contract-pointer&quot;)</span> <span class="pre">}}</span></code> on its own line.</p>
+</section>
+<section id="check-the-rendered-result">
+<h2>Check the rendered result<a class="headerlink" href="#check-the-rendered-result" title="Link to this heading">¶</a></h2>
+<p>With the <a class="reference internal" href="../SETUP.html"><span class="std std-doc">host environment</span></a> configured, run these commands
+in Bash from the source checkout. They render one example workspace locally
+and compare all recorded cases with the expected file hashes.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/host_env.sh
+<span class="nv">OUT</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
+<span class="nv">CASE</span><span class="o">=</span>robosyn/auto-research/exploration/rgbd/env1-sub0
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/render_workspaces.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--case<span class="w"> </span><span class="s2">"</span><span class="nv">$CASE</span><span class="s2">"</span><span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+ls<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/</span><span class="nv">$CASE</span><span class="s2">/workspace/.agents/skills"</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/render_workspaces.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--check<span class="w"> </span>local_tests/goldens/workspaces.json
+</pre></div>
+</div>
+<p>Inspect the rendered <code class="docutils literal notranslate"><span class="pre">SKILL.md</span></code> and any validation messages. If the expected
+files changed, review the differences before updating the recorded hashes.
+The <a class="reference internal" href="testing.html"><span class="std std-doc">testing guide</span></a> covers the workspace checks and
+how to refresh the expected files.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="scripts.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Script guide</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../goals/task1177.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Task1177 experiment</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Agent skills</a><ul>
+<li><a class="reference internal" href="#trace-a-skill-from-source-to-workspace">Trace a skill from source to workspace</a></li>
+<li><a class="reference internal" href="#layer-order">Layer order</a></li>
+<li><a class="reference internal" href="#what-the-agent-receives">What the agent receives</a></li>
+<li><a class="reference internal" href="#edit-a-skill">Edit a skill</a></li>
+<li><a class="reference internal" href="#check-the-rendered-result">Check the rendered result</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=a233bf07"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/videos.js?v=2b3ed327"></script>
+    </body>
+</html>
