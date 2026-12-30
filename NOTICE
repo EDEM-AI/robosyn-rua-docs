@@ -1,3 +1,13 @@
+RoboSyn-RUA
+===========
+
+RoboSyn-RUA is built on RAX (https://github.com/robot-agent-exploration/rax).
+It adapts the research harness for RoboSynChallenge and adds tools for
+evaluating and replaying frozen controllers.
+
+Upstream notice for RAX
+-----------------------
+
 RAX: Scaling Online Exploration for Robot Agents
 Copyright 2026 RAX contributors
 

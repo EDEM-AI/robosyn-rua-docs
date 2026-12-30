@@ -383,8 +383,8 @@ The current reconstruction profile is specific to the mixer task.</p>
 Install the optional reconstruction dependency in that environment. Simulator
 workers retain their separate pinned Python 3.11 environment:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/host_env.sh
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-r<span class="w"> </span>requirements-real2sim.txt
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>local_tests/unit/test_real2sim*<span class="w"> </span>-q
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-r<span class="w"> </span>requirements-real2sim.txt
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>local_tests/unit/test_real2sim*<span class="w"> </span>-q
 </pre></div>
 </div>
 <p>The simulator uses the exact external source revision and resolved packages recorded
@@ -413,27 +413,27 @@ its source files. <code class="docutils literal notranslate"><span class="pre">a
 <p>All paths passed as episode inputs are relative to the configured dataset root.
 Output and reports must be outside that root. These commands use the same
 implementations as the MCP tools:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>inspect-recordings
 
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>inspect-piper-model
 
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>reconstruct-support<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--manifest<span class="w"> </span>SESSION/recordings/RECORDING/manifest.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--camera<span class="w"> </span>cam_high<span class="w"> </span>--frame-index<span class="w"> </span><span class="m">0</span><span class="w"> </span>--roi<span class="w"> </span><span class="m">220</span><span class="w"> </span><span class="m">190</span><span class="w"> </span><span class="m">460</span><span class="w"> </span><span class="m">310</span>
 
 <span class="c1"># Use the exact scene path returned above.</span>
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>generate-assets<span class="w"> </span>--scene<span class="w"> </span>/path/returned/scene.json
 
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>replay-recording<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--manifest<span class="w"> </span>SESSION/recordings/RECORDING/manifest.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--arm<span class="w"> </span>left<span class="w"> </span>--camera<span class="w"> </span>cam_high<span class="w"> </span>--duration-s<span class="w"> </span><span class="m">2</span>
 
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>compare-replay<span class="w"> </span>--replay<span class="w"> </span>/path/returned/replay.json
 </pre></div>
 </div>
@@ -448,7 +448,7 @@ DexSim native material-name length limit; the model bundle is retained with outp
 </section>
 <section id="agent-harness">
 <h2>Agent Harness<a class="headerlink" href="#agent-harness" title="Link to this heading">¶</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/configure_auto_research.py<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/configure_auto_research.py<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--benchmark<span class="w"> </span>real2sim<span class="w"> </span>--observation-profile<span class="w"> </span>rgbd<span class="w"> </span>--sim-gpu<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--task<span class="w"> </span>reconstruct_piper<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--backend-options<span class="w"> </span>/path/to/local-settings.json
@@ -505,7 +505,7 @@ every expected frame. The verified local 120-second delivery and limitations are
 linked from <a class="reference external" href="https://github.com/EDEM-AI/autoreal/blob/main/docs/real2sim/PROGRESS.md">PROGRESS.md (private repository)</a>.</p>
 <p>These operations are also available through the shared CLI, with arguments in a
 JSON object rather than shell-encoded arrays:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/to/local-settings.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output-root<span class="w"> </span>real2sim/outputs/manual<span class="w"> </span>--report<span class="w"> </span>/path/to/receipt.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>workflow<span class="w"> </span>--action<span class="w"> </span>batch-episodes<span class="w"> </span>--arguments<span class="w"> </span>/path/to/batch.json
 </pre></div>

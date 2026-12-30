@@ -376,10 +376,10 @@ jobs. Do not run untrusted pull requests on a private hardware runner.</p>
 <h2>Local commands<a class="headerlink" href="#local-commands" title="Link to this heading">¶</a></h2>
 <p>Use the existing host Python, with Node on PATH. No new Mac installation is needed.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/host_env.sh
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/ci_checks.py<span class="w"> </span><span class="nb">source</span>
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/ci_checks.py<span class="w"> </span>regression
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/ci_checks.py<span class="w"> </span><span class="nb">source</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/ci_checks.py<span class="w"> </span>regression
 <span class="c1"># Review a committed diff (supply full commit hashes):</span>
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/ci_checks.py<span class="w"> </span>reminders<span class="w"> </span>--base<span class="w"> </span>BASE_SHA<span class="w"> </span>--head<span class="w"> </span>HEAD_SHA
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/ci_checks.py<span class="w"> </span>reminders<span class="w"> </span>--base<span class="w"> </span>BASE_SHA<span class="w"> </span>--head<span class="w"> </span>HEAD_SHA
 </pre></div>
 </div>
 <p>On a commissioned Linux machine, run relevant manual checks separately:</p>
@@ -388,7 +388,7 @@ jobs. Do not run untrusted pull requests on a private hardware runner.</p>
 </pre></div>
 </div>
 <p>The broader host-only pytest suite remains useful for larger changes:
-<code class="docutils literal notranslate"><span class="pre">&quot;$RAX_PYTHON&quot;</span> <span class="pre">-m</span> <span class="pre">pytest</span> <span class="pre">-m</span> <span class="pre">'not</span> <span class="pre">gpu'</span> <span class="pre">-q</span> <span class="pre">local_tests/unit</span></code>.
+<code class="docutils literal notranslate"><span class="pre">&quot;$ROBOSYN_RUA_PYTHON&quot;</span> <span class="pre">-m</span> <span class="pre">pytest</span> <span class="pre">-m</span> <span class="pre">'not</span> <span class="pre">gpu'</span> <span class="pre">-q</span> <span class="pre">local_tests/unit</span></code>.
 Some integration cases require Linux/bubblewrap or skip without installed CLIs.
 The required baseline deliberately does not claim to run those integrations.</p>
 </section>

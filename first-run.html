@@ -330,10 +330,10 @@ and use its existing paths. See <a class="reference internal" href="ROBOSYN_MIGR
 </div>
 <p>Load the paths in each new shell. Install bubblewrap only when it is missing.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/simulation-env/robosyn_env.sh
-<span class="nv">PY</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span>
+<span class="nv">PY</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">/agent-tools/sandbox/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
 <span class="k">if</span><span class="w"> </span>!<span class="w"> </span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>bwrap<span class="w"> </span>&gt;/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/miniforge3/bin/conda"</span><span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/miniforge3/bin/conda"</span><span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">/agent-tools/sandbox"</span><span class="w"> </span>--override-channels<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>bubblewrap
 <span class="k">fi</span>
 bash<span class="w"> </span>scripts/simulation-env/robosyn.sh<span class="w"> </span>check-runtime
@@ -345,7 +345,7 @@ startup check to pass before launching the simulation.</p>
 <section id="run-one-layout">
 <h2>Run one layout<a class="headerlink" href="#run-one-layout" title="Link to this heading">¶</a></h2>
 <p>The GPU selector tries a real reset with Click Bell and prints the identifier
-of an available GPU. It saves any failed checks under <code class="docutils literal notranslate"><span class="pre">$RAX_RUNTIME_ROOT/gpu-preflight/</span></code>.</p>
+of an available GPU. It saves any failed checks under <code class="docutils literal notranslate"><span class="pre">$ROBOSYN_RUA_RUNTIME_ROOT/gpu-preflight/</span></code>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">GPU</span><span class="o">=</span><span class="k">$(</span><span class="s2">"</span><span class="nv">$PY</span><span class="s2">"</span><span class="w"> </span>scripts/simulation-env/select_robosyn_gpu.py<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--gpu<span class="w"> </span>auto<span class="w"> </span>--task<span class="w"> </span>click_bell<span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
 <span class="s2">"</span><span class="nv">$PY</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$REPLAY</span><span class="s2">"</span><span class="w"> </span>--package<span class="w"> </span><span class="s2">"</span><span class="nv">$PACKAGES</span><span class="s2">/click_bell"</span><span class="w"> </span><span class="se">\</span>

@@ -282,20 +282,23 @@
           <section id="setup">
 <h1>Setup<a class="headerlink" href="#setup" title="Link to this heading">¶</a></h1>
 <p>Use <a class="reference internal" href="PIPER.html"><span class="std std-doc">physical Piper setup</span></a> for CAN/RealSense trials, or <a class="reference internal" href="ROBOSYN.html#linux-setup"><span class="std std-ref">RoboSyn setup</span></a> for the complete Linux source,
-environment, Agent CLI and credential commands. Runtime paths are configurable;
-large dependencies and recordings belong outside the source checkout.</p>
-<p><code class="docutils literal notranslate"><span class="pre">RAX_RUNTIME_ROOT</span></code> selects environments and caches (default: the checkout’s
-<code class="docutils literal notranslate"><span class="pre">runtime</span></code> directory). Session artifacts use <code class="docutils literal notranslate"><span class="pre">RAX_ARTIFACT_ROOT</span></code> when set,
-otherwise <code class="docutils literal notranslate"><span class="pre">RAX_RUNTIME_ROOT</span></code>, then the checkout’s <code class="docutils literal notranslate"><span class="pre">runtime</span></code> directory. The
-configuration command and launcher respect these settings:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RAX_RUNTIME_ROOT</span><span class="o">=</span>/data/robosyn-rua/runtime
-<span class="nb">export</span><span class="w"> </span><span class="nv">RAX_ARTIFACT_ROOT</span><span class="o">=</span>/data/robosyn-rua/experiments
+environment, Agent CLI and credential commands. Keep large dependencies and
+recordings outside the source checkout.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_RUNTIME_ROOT</span></code> selects environments and caches (default: the checkout’s
+<code class="docutils literal notranslate"><span class="pre">runtime</span></code> directory). Session artifacts use <code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_ARTIFACT_ROOT</span></code> when set,
+otherwise <code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_RUNTIME_ROOT</span></code>, then the checkout’s <code class="docutils literal notranslate"><span class="pre">runtime</span></code> directory. To keep session
+output separate from the runtime, set both paths before loading the host environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ROBOSYN_RUA_RUNTIME_ROOT</span><span class="o">=</span>/data/robosyn-rua/runtime
+<span class="nb">export</span><span class="w"> </span><span class="nv">ROBOSYN_RUA_ARTIFACT_ROOT</span><span class="o">=</span>/data/robosyn-rua/experiments
 <span class="nb">source</span><span class="w"> </span>scripts/host_env.sh
 </pre></div>
 </div>
-<p>The launcher uses <code class="docutils literal notranslate"><span class="pre">RAX_PYTHON</span></code>, defaulting to
-<code class="docutils literal notranslate"><span class="pre">$RAX_RUNTIME_ROOT/envs/host/bin/python</span></code>; set <code class="docutils literal notranslate"><span class="pre">RAX_HOST_ENV_ROOT</span></code> to choose a
-different host environment or <code class="docutils literal notranslate"><span class="pre">RAX_PYTHON</span></code> to choose its interpreter directly.</p>
+<p>The launcher uses <code class="docutils literal notranslate"><span class="pre">$ROBOSYN_RUA_RUNTIME_ROOT/envs/host/bin/python</span></code> by default.
+Set <code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_HOST_ENV_ROOT</span></code> to choose a different host environment or
+<code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_PYTHON</span></code> to select the interpreter directly.</p>
+<p>For RoboSynChallenge, <code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_ROOT</span></code> selects the data directory for simulator
+sources, tools and caches. New installations use <code class="docutils literal notranslate"><span class="pre">../robosyn-rua-data</span></code> next to
+the checkout. See <a class="reference internal" href="ROBOSYN.html#linux-setup"><span class="std std-ref">Linux setup</span></a> for the launch commands.</p>
 <p>The common harness depends on Python 3.12, NumPy, Pillow, Jinja2, msgpack, PyYAML,
 imageio/ffmpeg, SciPy and pytest, pinned in <code class="docutils literal notranslate"><span class="pre">dependencies.lock</span></code>. The simulator runs
 in its own Python 3.11 environment. Native simulator packages never load in the

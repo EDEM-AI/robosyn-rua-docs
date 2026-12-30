@@ -366,20 +366,20 @@ The agent launchers also require Node.js 24+. For model-free replay, follow
 the <a class="reference internal" href="first-run.html"><span class="std std-doc">Click Bell walkthrough</span></a>. Host and simulator Python environments
 are separate and stored outside the repository.</p>
 <p>For a new installation:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">AUTORAX_ROBOSYN_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/../autorax-robosyn"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ROBOSYN_RUA_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/../robosyn-rua-data"</span>
 bash<span class="w"> </span>scripts/simulation-env/robosyn.sh<span class="w"> </span>setup
 <span class="nb">source</span><span class="w"> </span>scripts/simulation-env/robosyn_env.sh
 <span class="nv">TOOLS_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">/agent-tools"</span>
 
-<span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/miniforge3/bin/conda"</span><span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/miniforge3/bin/conda"</span><span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS_ROOT</span><span class="s2">/node"</span><span class="w"> </span>--override-channels<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="nv">nodejs</span><span class="o">=</span><span class="m">24</span><span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
-<span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/miniforge3/bin/conda"</span><span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/miniforge3/bin/conda"</span><span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS_ROOT</span><span class="s2">/sandbox"</span><span class="w"> </span>--override-channels<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>bubblewrap
 </pre></div>
 </div>
 <p>Reuse existing environments and tools when available. If <code class="docutils literal notranslate"><span class="pre">runtime/</span></code> already points
-to existing storage, set <code class="docutils literal notranslate"><span class="pre">RAX_RUNTIME_ROOT</span></code> to that location rather than replacing
-it. See the <a class="reference internal" href="ROBOSYN_MIGRATION.html"><span class="std std-doc">migration guide</span></a> for earlier installations.</p>
+to existing storage, the launcher reuses it. Set <code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_RUNTIME_ROOT</span></code> to
+that same path if you need to specify it explicitly. See the <a class="reference internal" href="ROBOSYN_MIGRATION.html"><span class="std std-doc">migration guide</span></a> for earlier installations.</p>
 </section>
 <section id="verify-and-run">
 <h2>Verify and run<a class="headerlink" href="#verify-and-run" title="Link to this heading">¶</a></h2>
@@ -391,7 +391,7 @@ tool directories if reusing an existing installation:</p>
 
 node<span class="w"> </span>--version
 <span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>bwrap
-<span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>scripts/validation/ci_checks.py<span class="w"> </span>regression
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>scripts/validation/ci_checks.py<span class="w"> </span>regression
 bash<span class="w"> </span>scripts/simulation-env/robosyn.sh<span class="w"> </span>check-runtime
 </pre></div>
 </div>
@@ -409,13 +409,13 @@ codex<span class="w"> </span>--version
 <p>For ChatGPT account login on a headless server, run the following and complete
 the displayed device-login instructions in a browser on another machine. Skip
 login if this provider home is already authenticated:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/codex-chatgpt"</span>
-<span class="nv">CODEX_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/codex-chatgpt"</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/codex-chatgpt"</span>
+<span class="nv">CODEX_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/codex-chatgpt"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>codex<span class="w"> </span>-c<span class="w"> </span><span class="s1">'cli_auth_credentials_store="file"'</span><span class="w"> </span>login<span class="w"> </span>--device-auth
 
-cat<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/codex-chatgpt/chatgpt.config.toml"</span><span class="w"> </span><span class="s">&lt;&lt;'TOML'</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/codex-chatgpt/chatgpt.config.toml"</span><span class="w"> </span><span class="s">&lt;&lt;'TOML'</span>
 <span class="s">model = "gpt-6.2-sol"</span>
-<span class="s">[rax]</span>
+<span class="s">[robosyn_rua]</span>
 <span class="s">chatgpt_auth = "auth.json"</span>
 <span class="s">TOML</span>
 </pre></div>
@@ -423,14 +423,14 @@ cat<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span>
 <p>Start a fresh experiment in the background. The example uses GPT-6.2-sol; choose
 a model available to your account with <code class="docutils literal notranslate"><span class="pre">--agent-model</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$TOOLS_ROOT</span><span class="s2">/codex/node_modules/.bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">RAX_CODEX_NODE</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>node<span class="k">)</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ROBOSYN_RUA_CODEX_NODE</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>node<span class="k">)</span><span class="s2">"</span>
 mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">/logs"</span>
 <span class="nv">LOG</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">/logs/robosyn-gpt-</span><span class="k">$(</span>date<span class="w"> </span>+%Y%m%d-%H%M%S<span class="k">)</span><span class="s2">.log"</span>
 
 <span class="nv">ROBOSYN_TASK</span><span class="o">=</span>click_bell<span class="w"> </span><span class="nv">ROBOSYN_GPU</span><span class="o">=</span>auto<span class="w"> </span><span class="se">\</span>
 nohup<span class="w"> </span>bash<span class="w"> </span>scripts/simulation-env/robosyn_agent.sh<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--agent-cli<span class="w"> </span>codex<span class="w"> </span>--agent-provider<span class="w"> </span>custom<span class="w"> </span>--agent-effort<span class="w"> </span>xhigh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--provider-home<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/codex-chatgpt"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider-home<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/codex-chatgpt"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--profile<span class="w"> </span>chatgpt<span class="w"> </span>--agent-model<span class="w"> </span>gpt-6.2-sol<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&lt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="p">&amp;</span>
 
@@ -444,12 +444,12 @@ before launching; see <a class="reference internal" href="ROBOSYN_REFERENCE.html
 <section id="run-with-deepseek">
 <h2>Run with DeepSeek<a class="headerlink" href="#run-with-deepseek" title="Link to this heading">¶</a></h2>
 <p>Install DeepSeek Harness only if needed, then save your API key privately:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>scripts/install_dsh.py<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>scripts/install_dsh.py<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--prefix<span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS_ROOT</span><span class="s2">/dsh"</span><span class="w"> </span>--cache<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">/cache/npm"</span>
 
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax"</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua"</span>
 <span class="nb">read</span><span class="w"> </span>-rs<span class="w"> </span>-p<span class="w"> </span><span class="s1">'DeepSeek API key: '</span><span class="w"> </span>DEEPSEEK_SECRET<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
-<span class="o">(</span><span class="nb">umask</span><span class="w"> </span><span class="m">077</span><span class="p">;</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DEEPSEEK_SECRET</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span><span class="o">)</span>
+<span class="o">(</span><span class="nb">umask</span><span class="w"> </span><span class="m">077</span><span class="p">;</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DEEPSEEK_SECRET</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span><span class="o">)</span>
 <span class="nb">unset</span><span class="w"> </span>DEEPSEEK_SECRET
 </pre></div>
 </div>
@@ -460,7 +460,7 @@ mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span>
 <span class="nv">ROBOSYN_TASK</span><span class="o">=</span>click_bell<span class="w"> </span><span class="nv">ROBOSYN_GPU</span><span class="o">=</span>auto<span class="w"> </span><span class="se">\</span>
 nohup<span class="w"> </span>bash<span class="w"> </span>scripts/simulation-env/robosyn_agent.sh<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--agent-cli<span class="w"> </span>dsh<span class="w"> </span>--agent-provider<span class="w"> </span>deepseek-api<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--agent-binary<span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS_ROOT</span><span class="s2">/dsh/node_modules/.bin/dsh"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&lt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="p">&amp;</span>
 
@@ -536,7 +536,7 @@ remains, unless a runtime or provider error stops it.</p>
 <h2>Monitor and stop<a class="headerlink" href="#monitor-and-stop" title="Link to this heading">¶</a></h2>
 <p>The launch log prints <code class="docutils literal notranslate"><span class="pre">Session:</span></code> after GPU preflight. Ctrl+C stops <code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-f</span></code>, not
 the background experiment. Replace <code class="docutils literal notranslate"><span class="pre">SESSION_ID</span></code> below with that session name:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SESSION</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/auto-research/SESSION_ID"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SESSION</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_ARTIFACT_ROOT</span><span class="s2">/auto-research/SESSION_ID"</span>
 tail<span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$SESSION</span><span class="s2">/agent-launch.log"</span>
 </pre></div>
 </div>
@@ -554,7 +554,7 @@ that failed before creating a conversation needs a fresh launch instead.</p>
 </section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
-<p>Inspect files under <code class="docutils literal notranslate"><span class="pre">$RAX_RUNTIME_ROOT/auto-research/&lt;SESSION_ID&gt;/</span></code>:</p>
+<p>Inspect files under <code class="docutils literal notranslate"><span class="pre">$ROBOSYN_RUA_ARTIFACT_ROOT/auto-research/&lt;SESSION_ID&gt;/</span></code>:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -597,7 +597,7 @@ for scoring details and stage logs.</p>
 <p>RoboSynChallenge a4522a3 and GenSim task1177 share the RoboSyn Python 3.11
 environment with EmbodiChain 0.3.3 and DexSim 0.6.0. The host remains separate.
 GenSim loads its archived runtime source for the task program. Prepare the
-relocated bundle under <code class="docutils literal notranslate"><span class="pre">$AUTORAX_ROBOSYN_ROOT/task1177/bundle</span></code> or set
+relocated bundle under <code class="docutils literal notranslate"><span class="pre">$ROBOSYN_RUA_ROOT/task1177/bundle</span></code> or set
 <code class="docutils literal notranslate"><span class="pre">GENSIM_BUNDLE</span></code>. After normal RoboSyn setup, run the following on Linux.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>scripts/simulation-env/setup_shared_embodichain.sh
 <span class="nb">source</span><span class="w"> </span>scripts/simulation-env/shared_embodichain.sh

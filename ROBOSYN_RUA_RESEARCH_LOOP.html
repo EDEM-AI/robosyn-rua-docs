@@ -281,9 +281,9 @@
         <article role="main" id="furo-main-content">
           <section id="robosyn-rua-research-loop">
 <h1>RoboSyn-RUA research loop<a class="headerlink" href="#robosyn-rua-research-loop" title="Link to this heading">¶</a></h1>
-<p>This branch extends the RAX RoboSynChallenge native backend without requiring a second
-checkout or runtime patches. The implementation is part of the branch source and is
-covered by the branch test suite.</p>
+<p>RoboSyn-RUA builds on <a class="reference external" href="https://github.com/robot-agent-exploration/rax">RAX</a> and integrates
+RoboSynChallenge into the research loop. This repository includes the native
+backend and its tests.</p>
 <section id="development-gate">
 <h2>Development gate<a class="headerlink" href="#development-gate" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">scripts/configure_auto_research.py</span></code> accepts:</p>
@@ -383,7 +383,7 @@ existed only in an unsaved model conversation. Automatic note snapshots retain
 the last 32 KiB of each of up to eight notes; code snapshots contain up to 16
 Python/JSON files, 32 KiB each and 256 KiB total. Formal results and private
 simulator state are not imported.</p>
-<p>Storage is local at <code class="docutils literal notranslate"><span class="pre">$RAX_ARTIFACT_ROOT/experience-memory/</span></code> (or the normal runtime
+<p>Storage is local at <code class="docutils literal notranslate"><span class="pre">$ROBOSYN_RUA_ARTIFACT_ROOT/experience-memory/</span></code> (or the normal runtime
 fallback), using SQLite and content-addressed snapshots. The Agent accesses it
 through the tools; the central database is hidden from its filesystem. Keyword
 search needs no embedding service. Records are partitioned by backend and task;

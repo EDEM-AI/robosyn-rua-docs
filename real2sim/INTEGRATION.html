@@ -295,7 +295,7 @@ the full research loop.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/RoboSyn-RUA"</span>
 ./scripts/start_real_sim.sh<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--settings<span class="w"> </span>runtime/real-sim-settings/click-bell.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--arm-real
 </pre></div>
 </div>
@@ -360,17 +360,17 @@ harness and MCP tools. There is no second robot service or task-specific motion 
 
 <span class="c1"># Continue the same loop from its checkpoint; keep completed capture/reconstruction.</span>
 ./scripts/start_real_sim.sh<span class="w"> </span>--resume<span class="w"> </span>/path/printed/as/REAL_SIM_LOOP<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span><span class="w"> </span>--arm-real
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span><span class="w"> </span>--arm-real
 
 <span class="c1"># Continue a standalone simulation's successful frozen Controller on real hardware.</span>
 <span class="c1"># Reuses its EpisodeManifest, SceneBundle and program; no repeated sim research.</span>
 ./scripts/start_real_sim.sh<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--settings<span class="w"> </span>runtime/real-sim-settings/click-bell.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--from-sim-session<span class="w"> </span>/path/to/completed/sim-session<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span><span class="w"> </span>--arm-real
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span><span class="w"> </span>--arm-real
 
 <span class="c1"># Answer a reset request in another terminal, using the printed REAL_SESSION.</span>
-.venv/bin/python<span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_SESSION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+.venv/bin/python<span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_SESSION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--scene-id<span class="w"> </span>click-bell-real-trial-1
 </pre></div>
 </div>
@@ -409,11 +409,11 @@ submission tools. It cannot replace an interactive simulated robot backend.</p>
 <p>Use the existing shared host environment and separate simulation environment.
 The optional host dependency uses the same OpenCV distribution as physical Piper:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/host_env.sh
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-r<span class="w"> </span>requirements-real2sim.txt
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-r<span class="w"> </span>requirements-real2sim.txt
 
 <span class="c1"># Local inspection: no model call and no GPU needed.</span>
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/settings.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output-root<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/real2sim/manual"</span><span class="w"> </span>inspect-recordings
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/settings.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-root<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/real2sim/manual"</span><span class="w"> </span>inspect-recordings
 
 <span class="c1"># Prepare an autonomous Mixer reconstruction workspace; no model or simulator starts.</span>
 ./scripts/start_real2sim.sh<span class="w"> </span>--settings<span class="w"> </span>/path/settings.json<span class="w"> </span><span class="se">\</span>
@@ -422,7 +422,7 @@ uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </s
 <span class="c1"># Run with the configured provider after choosing actual source/runtime paths.</span>
 ./scripts/start_real2sim.sh<span class="w"> </span>--settings<span class="w"> </span>/path/settings.json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--manifest<span class="w"> </span>SESSION/recordings/RECORDING/manifest.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span>
+<span class="w">  </span>--key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">examples/real2sim.json</span></code> lists the required paths. Each existing simulator,
@@ -462,7 +462,7 @@ are not available as control inputs. Robot-base transforms are public geometry.<
 <span class="c1"># Launch DeepSeek research in the reconstructed scene.</span>
 ./scripts/start_sim_piper.sh<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--settings<span class="w"> </span>runtime/sim-piper-scenes/click-bell-platform1-20261110-v3/runtime-settings.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span>
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span>
 </pre></div>
 </div>
 <p>The settings file names the separate simulator Python, source trees and optional
@@ -489,13 +489,13 @@ experience memory as <strong>unverified</strong>. It never widens physical permi
 <span class="w">  </span>--prepare-only
 
 <span class="c1"># Use the REAL_SESSION path printed above. These are operator-started steps.</span>
-.venv/bin/python<span class="w"> </span>scripts/realistic-env/arm_robot.py<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_SESSION</span><span class="s2">"</span><span class="w"> </span>arm
-.venv/bin/python<span class="w"> </span>scripts/run_real_candidate.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_SESSION</span><span class="s2">"</span>
+.venv/bin/python<span class="w"> </span>scripts/realistic-env/arm_robot.py<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_SESSION</span><span class="s2">"</span><span class="w"> </span>arm
+.venv/bin/python<span class="w"> </span>scripts/run_real_candidate.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_SESSION</span><span class="s2">"</span>
 </pre></div>
 </div>
 <p>The physical trial requests a scene reset through the existing operator channel.
 Reply from another terminal with a unique scene identity, for example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.venv/bin/python<span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_SESSION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.venv/bin/python<span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_SESSION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--scene-id<span class="w"> </span>click-bell-real-validation-1
 </pre></div>
 </div>

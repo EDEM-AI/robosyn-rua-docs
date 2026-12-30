@@ -307,14 +307,14 @@ Task1177 prepends the archived EmbodiChain 0.3.1 runtime source to its own
 Python path. This preserves its task engine and strict scoring modules while
 sharing the installed Python environment and DexSim 0.6.0 with RoboSyn.
 The installed EmbodiChain 0.3.3 package serves RoboSyn.</p>
-<p>The launcher defaults target the deployment on the validation server.
-Override the bundle, Python, runtime root, network proxy, and provider home
-for another deployment. The existing ChatGPT proxy must be reachable before
-starting Codex exploration.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_RUNTIME_ROOT</span></code> for the installed runtime and
+<code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_ARTIFACT_ROOT</span></code> for session output. Set <code class="docutils literal notranslate"><span class="pre">GENSIM_BUNDLE</span></code> and
+<code class="docutils literal notranslate"><span class="pre">GENSIM_PYTHON</span></code> to match the installation. Check that the configured proxy
+can reach ChatGPT before starting Codex exploration.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">GENSIM_TASK</span><span class="o">=</span>task1177<span class="w"> </span><span class="nv">GENSIM_GPU</span><span class="o">=</span>auto<span class="w"> </span><span class="nv">GENSIM_EPISODES</span><span class="o">=</span><span class="m">64</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>bash<span class="w"> </span>scripts/simulation-env/GemSim_full_run<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--agent-cli<span class="w"> </span>codex<span class="w"> </span>--agent-provider<span class="w"> </span>custom<span class="w"> </span>--agent-effort<span class="w"> </span>xhigh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--provider-home<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/codex-chatgpt"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider-home<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/codex-chatgpt"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--profile<span class="w"> </span>chatgpt<span class="w"> </span>--agent-model<span class="w"> </span>gpt-6.2-sol
 </pre></div>
 </div>
@@ -325,7 +325,7 @@ controller. The formal runner uses five separate held-out reset positions.</p>
 <section id="artifacts">
 <h2>Artifacts<a class="headerlink" href="#artifacts" title="Link to this heading">¶</a></h2>
 <p>The launcher prints exploration and formal directories under
-<code class="docutils literal notranslate"><span class="pre">$RAX_RUNTIME_ROOT/auto-research/</span></code>. The exploration directory contains
+<code class="docutils literal notranslate"><span class="pre">$ROBOSYN_RUA_ARTIFACT_ROOT/auto-research/</span></code>. The exploration directory contains
 <code class="docutils literal notranslate"><span class="pre">agent-workspace/</span></code> and <code class="docutils literal notranslate"><span class="pre">agent-launch.log</span></code>. Locate controller traces and results
 under <code class="docutils literal notranslate"><span class="pre">published/runs/</span></code>; each result identifies the simulator episode.
 Under <code class="docutils literal notranslate"><span class="pre">native/results/&lt;episode-id&gt;/sim/</span></code>, find the reset layout, native scoring

@@ -418,7 +418,7 @@ for an NVIDIA GPU with headless Vulkan and bubblewrap. Leave an existing
 installation in place. Start with one Click Bell layout.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/simulation-env/robosyn_env.sh
 <span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">/agent-tools/sandbox/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
-<span class="nv">PY</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span>
+<span class="nv">PY</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span>
 bash<span class="w"> </span>scripts/simulation-env/robosyn.sh<span class="w"> </span>check-runtime<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
 
 replay_controller<span class="o">()</span><span class="w"> </span><span class="o">{</span>
@@ -449,7 +449,7 @@ verdicts to audit the formal result.</p>
 <section id="verify-outcomes">
 <h2>Verify outcomes<a class="headerlink" href="#verify-outcomes" title="Link to this heading">¶</a></h2>
 <p>Open <code class="docutils literal notranslate"><span class="pre">replay-summary.json</span></code> in the directory printed after <code class="docutils literal notranslate"><span class="pre">Replay</span> <span class="pre">session:</span></code>.
-By default these sessions live under <code class="docutils literal notranslate"><span class="pre">$RAX_RUNTIME_ROOT/controller-replays/</span></code>.</p>
+By default these sessions live under <code class="docutils literal notranslate"><span class="pre">$ROBOSYN_RUA_ARTIFACT_ROOT/controller-replays/</span></code>.</p>
 <ul class="simple">
 <li><p>Check that <code class="docutils literal notranslate"><span class="pre">episodes</span></code> and <code class="docutils literal notranslate"><span class="pre">scored</span></code> both equal the requested count and
 <code class="docutils literal notranslate"><span class="pre">missing_verdicts</span></code> is zero. A missing verdict makes the batch incomplete.</p></li>

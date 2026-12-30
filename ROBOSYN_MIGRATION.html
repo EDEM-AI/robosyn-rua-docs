@@ -284,6 +284,15 @@
 <p>This document is for existing installations. New users should follow the
 <a class="reference internal" href="ROBOSYN.html"><span class="std std-doc">user guide</span></a>. Back up source changes before replacing an older checkout;
 keep installed environments, credentials and experiment recordings.</p>
+<section id="environment-settings">
+<h2>Environment settings<a class="headerlink" href="#environment-settings" title="Link to this heading">¶</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_RUNTIME_ROOT</span></code> for the existing runtime and
+<code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_ARTIFACT_ROOT</span></code> for a separate results directory. Set
+<code class="docutils literal notranslate"><span class="pre">ROBOSYN_RUA_ROOT</span></code> to reuse an existing simulator data directory.
+The launchers still read earlier variable names when their replacements
+are unset. Existing Codex profiles work with their original
+<code class="docutils literal notranslate"><span class="pre">--provider-home</span></code> path. Use <code class="docutils literal notranslate"><span class="pre">[robosyn_rua]</span></code> in new profiles.</p>
+</section>
 <section id="script-folder-changes">
 <h2>Script folder changes<a class="headerlink" href="#script-folder-changes" title="Link to this heading">¶</a></h2>
 <p>RoboSyn launch/setup/GPU scripts now live under <code class="docutils literal notranslate"><span class="pre">scripts/simulation-env/</span></code>.
@@ -297,8 +306,8 @@ does not move scripts on a remote server.</p>
 <h2>Updating from the earlier wrapper<a class="headerlink" href="#updating-from-the-earlier-wrapper" title="Link to this heading">¶</a></h2>
 <p>Upload the source repository, including <code class="docutils literal notranslate"><span class="pre">services/robosyn/</span></code>, skills and launchers.
 The source is integrated: there are no versioned backend patches to upload or apply.
-The old <code class="docutils literal notranslate"><span class="pre">$BASE/rax</span></code> checkout and recorded sessions are not deleted, but the updated
-launcher executes the harness from this repository. Historical sessions retain
+The launcher runs the harness from this repository and leaves earlier checkouts
+and recorded sessions in place. Historical sessions retain
 whatever observation profile and skills they were created with; start a new RGB-D
 session to use the updated tools.</p>
 </section>
@@ -326,8 +335,8 @@ are supported through their exact host-owned episode directory names. Controller
 exit codes, Agent self-assessments and batch success labels do not supply scores.</p>
 <p>After updating the source, repair an older completed session without rerunning it:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/simulation-env/robosyn_env.sh
-<span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>scripts/maintenance/repair_formal_scores.py<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/auto-research/SESSION_ID"</span><span class="w"> </span>--write
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>scripts/maintenance/repair_formal_scores.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_ARTIFACT_ROOT</span><span class="s2">/auto-research/SESSION_ID"</span><span class="w"> </span>--write
 </pre></div>
 </div>
 <p>Without <code class="docutils literal notranslate"><span class="pre">--write</span></code>, the command only previews the rebuilt report. Writing updates
@@ -390,6 +399,7 @@ results are unchanged. New runs produce the corrected score report automatically
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">RoboSyn migration and historical sessions</a><ul>
+<li><a class="reference internal" href="#environment-settings">Environment settings</a></li>
 <li><a class="reference internal" href="#script-folder-changes">Script folder changes</a></li>
 <li><a class="reference internal" href="#updating-from-the-earlier-wrapper">Updating from the earlier wrapper</a></li>
 <li><a class="reference internal" href="#historical-native-runtime-configuration">Historical native-runtime configuration</a></li>

@@ -345,10 +345,10 @@ and profile creation. For the Codex profile shown there, run the following in
 the foreground. Use a model available to your account. For DeepSeek, use the
 <a class="reference internal" href="ROBOSYN.html#run-with-deepseek"><span class="std std-ref">DeepSeek launch command</span></a> with
 <code class="docutils literal notranslate"><span class="pre">ROBOSYN_TASK=sample_loading</span></code>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RAX_CODEX_NODE</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>node<span class="k">)</span><span class="s2">"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ROBOSYN_RUA_CODEX_NODE</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>node<span class="k">)</span><span class="s2">"</span>
 bash<span class="w"> </span>scripts/simulation-env/robosyn_agent.sh<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--agent-cli<span class="w"> </span>codex<span class="w"> </span>--agent-provider<span class="w"> </span>custom<span class="w"> </span>--agent-effort<span class="w"> </span>xhigh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--provider-home<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/codex-chatgpt"</span><span class="w"> </span>--profile<span class="w"> </span>chatgpt
+<span class="w">  </span>--provider-home<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/codex-chatgpt"</span><span class="w"> </span>--profile<span class="w"> </span>chatgpt
 </pre></div>
 </div>
 <p>The launcher checks GPU availability and prints a <code class="docutils literal notranslate"><span class="pre">Session:</span></code> path. Keep this

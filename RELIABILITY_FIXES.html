@@ -364,8 +364,8 @@ exploring Agent’s history. Their own published frame mount remains separate.
 The change does not expose private native/operator directories or broaden read roots.</p>
 <p>To check an existing Linux DSH session, with the installed Node/DSH/bwrap on PATH:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/simulation-env/robosyn_env.sh
-<span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>scripts/validation/check_agent_images.py<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/auto-research/SESSION_ID"</span>
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>scripts/validation/check_agent_images.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_ARTIFACT_ROOT</span><span class="s2">/auto-research/SESSION_ID"</span>
 </pre></div>
 </div>
 <p>The probe writes a temporary public PNG, checks exact bytes through the Agent shell
@@ -376,7 +376,7 @@ file access, not the model provider’s interpretation of visual content.</p>
 <section id="verification">
 <h2>Verification<a class="headerlink" href="#verification" title="Link to this heading">¶</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/simulation-env/robosyn_env.sh
-<span class="nv">PY</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span>
+<span class="nv">PY</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span>
 <span class="s2">"</span><span class="nv">$PY</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_reliability_fixes.py'</span>
 bash<span class="w"> </span>scripts/simulation-env/robosyn.sh<span class="w"> </span><span class="nb">test</span>
 <span class="s2">"</span><span class="nv">$PY</span><span class="s2">"</span><span class="w"> </span>scripts/validation/render_workspaces.py<span class="w"> </span>--check<span class="w"> </span>local_tests/goldens/workspaces.json

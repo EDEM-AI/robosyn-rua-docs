@@ -289,12 +289,12 @@ there is no separate Piper research framework or simulator checkout. Task IDs ar
 <h2>Linux installation<a class="headerlink" href="#linux-installation" title="Link to this heading">¶</a></h2>
 <p>Run these commands in your RoboSyn-RUA checkout on the robot’s Linux host. No software
 needs to be installed on a development Mac. Use your own writable runtime location:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">RAX_RUNTIME_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/runtime"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">RAX_ARTIFACT_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RAX_RUNTIME_ROOT</span><span class="s2">"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ROBOSYN_RUA_RUNTIME_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/runtime"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ROBOSYN_RUA_ARTIFACT_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">"</span>
 bash<span class="w"> </span>scripts/setup_host_env.sh
 <span class="nb">source</span><span class="w"> </span>scripts/host_env.sh
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-robot.txt
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/check_native_runtime.py
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-robot.txt
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/check_native_runtime.py
 </pre></div>
 </div>
 <p>The common host pins Python 3.12, NumPy, SciPy, Pillow, Jinja2, msgpack, PyYAML,
@@ -313,7 +313,7 @@ and leave all three motion <code class="docutils literal notranslate"><span clas
 not commissioned robot settings. For RGB-D use <code class="docutils literal notranslate"><span class="pre">examples/piper_rgbd_calibrated.json</span></code>,
 with your camera serial numbers, measured extrinsics and commissioned tool offset.
 Relative calibration file names resolve from the host’s working directory.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/configure_auto_research.py<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/configure_auto_research.py<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--benchmark<span class="w"> </span>piper<span class="w"> </span>--task<span class="w"> </span>piper_click_bell<span class="w"> </span>--sim-gpu<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--backend-options<span class="w"> </span>examples/piper.json<span class="w"> </span>--observation-profile<span class="w"> </span>state-only<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--agent-cli<span class="w"> </span>dsh<span class="w"> </span>--agent-provider<span class="w"> </span>deepseek-api
@@ -323,7 +323,7 @@ Relative calibration file names resolve from the host’s working directory.</p>
 parent directory and launch through the common entry point:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">SESSION</span><span class="o">=</span><span class="s2">"runtime/auto-research/REPLACE_WITH_PRINTED_SESSION_ID"</span>
 bash<span class="w"> </span>scripts/start_auto_research_agent.sh<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$SESSION</span><span class="s2">/operator-input.json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/rax/deepseek.key"</span><span class="w"> </span>--agent-binary<span class="w"> </span>/path/to/dsh
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span><span class="w"> </span>--agent-binary<span class="w"> </span>/path/to/dsh
 </pre></div>
 </div>
 <p>Use the actual path printed by configuration if your artifact root differs. The
@@ -335,7 +335,7 @@ be regenerated. The old standalone execution workflow is not a second harness.</
 <h2>Operator resets, motion and evaluation<a class="headerlink" href="#operator-resets-motion-and-evaluation" title="Link to this heading">¶</a></h2>
 <p>Each episode waits for a person to reset the physical scene. Read the pending
 request in <code class="docutils literal notranslate"><span class="pre">$SESSION/operator/requests</span></code>, then answer in another terminal:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$SESSION</span><span class="s2">"</span><span class="w"> </span>--scene-id<span class="w"> </span>layout-001
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$SESSION</span><span class="s2">"</span><span class="w"> </span>--scene-id<span class="w"> </span>layout-001
 </pre></div>
 </div>
 <p>Use stable IDs for the actual scene arrangement. A repeated ID does not count as
@@ -346,8 +346,8 @@ Cartesian workspace, gripper endpoints and stop/hold behavior using the provided
 Piper diagnostic scripts and your hardware procedure. Configure only the required
 capabilities in your operator settings before creating the session. The Agent sees
 only enabled tools. The operator can explicitly grant/revoke an arming lease:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/realistic-env/arm_robot.py<span class="w"> </span><span class="s2">"</span><span class="nv">$SESSION</span><span class="s2">"</span><span class="w"> </span>arm
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/realistic-env/arm_robot.py<span class="w"> </span><span class="s2">"</span><span class="nv">$SESSION</span><span class="s2">"</span><span class="w"> </span>disarm
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/realistic-env/arm_robot.py<span class="w"> </span><span class="s2">"</span><span class="nv">$SESSION</span><span class="s2">"</span><span class="w"> </span>arm
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/realistic-env/arm_robot.py<span class="w"> </span><span class="s2">"</span><span class="nv">$SESSION</span><span class="s2">"</span><span class="w"> </span>disarm
 </pre></div>
 </div>
 <p>The backend retains feedback freshness, joint/path bounds, lease budgets and
@@ -364,7 +364,7 @@ unknown). The host accepts it without mandatory human review and labels it
 <code class="docutils literal notranslate"><span class="pre">controller_judgment</span></code>, not independently verified. A scene reset clears the current
 judgment. Without a submitted result, the task visual evaluator remains the fallback;
 if its evidence is insufficient, it requests a person’s visual review:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$SESSION</span><span class="s2">"</span><span class="w"> </span>--result<span class="w"> </span>success
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$SESSION</span><span class="s2">"</span><span class="w"> </span>--result<span class="w"> </span>success
 </pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">failure</span></code> or <code class="docutils literal notranslate"><span class="pre">unclear</span></code> when appropriate. A plan or normal process exit alone
@@ -380,11 +380,11 @@ Piper code on main (<code class="docutils literal notranslate"><span class="pre"
 versions. Piper task skills are selected by task and capability; they do not enter
 RoboSyn workspaces. <code class="docutils literal notranslate"><span class="pre">piper-motion-programs</span></code> describes physical execution while the
 common <code class="docutils literal notranslate"><span class="pre">autonomous-control</span></code> describes controller registration and rehearsal.
-Piper’s executable skill library lives under <code class="docutils literal notranslate"><span class="pre">$RAX_ARTIFACT_ROOT/skill-library/piper</span></code>;
+Piper’s executable skill library lives under <code class="docutils literal notranslate"><span class="pre">$ROBOSYN_RUA_ARTIFACT_ROOT/skill-library/piper</span></code>;
 per-session research memory and controllers live in <code class="docutils literal notranslate"><span class="pre">agent-workspace</span></code>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_unified_backends.py'</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>local_tests/unit<span class="w"> </span>-p<span class="w"> </span><span class="s1">'test_unified_backends.py'</span>
 bash<span class="w"> </span>scripts/simulation-env/robosyn.sh<span class="w"> </span><span class="nb">test</span>
-<span class="s2">"</span><span class="nv">$RAX_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/render_workspaces.py<span class="w"> </span>--check<span class="w"> </span>local_tests/goldens/workspaces.json
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/validation/render_workspaces.py<span class="w"> </span>--check<span class="w"> </span>local_tests/goldens/workspaces.json
 </pre></div>
 </div>
 <p>The integration tests use mock hardware. They do not establish CAN, RealSense,
