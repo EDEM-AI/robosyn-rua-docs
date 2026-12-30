@@ -4,7 +4,8 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green?style=for-the-badge)](LICENSE)
 [![GitHub Pages: Docs](https://img.shields.io/badge/GitHub%20Pages-docs-blue?style=for-the-badge&logo=github&logoColor=white)](https://edem-ai.github.io/robosyn-rua-docs/)
-[![Python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue?style=for-the-badge&logo=python&logoColor=white)](https://edem-ai.github.io/robosyn-rua-docs/SETUP.html)
+[![Python Host 3.12](https://img.shields.io/badge/Host-3.12-blue?style=for-the-badge&logo=python&logoColor=white)](https://edem-ai.github.io/robosyn-rua-docs/SETUP.html)
+[![Python Simulator 3.11](https://img.shields.io/badge/Simulator-3.11-blue?style=for-the-badge&logo=python&logoColor=white)](https://edem-ai.github.io/robosyn-rua-docs/SETUP.html)
 
 ---
 
