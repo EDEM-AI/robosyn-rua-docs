@@ -1,6 +1,7 @@
 # RoboSyn-RUA documentation
 
-[Open the documentation](https://edem-ai.github.io/robosyn-rua-docs/) ·
+**Online documentation** · [edem-ai.github.io/robosyn-rua-docs/](https://edem-ai.github.io/robosyn-rua-docs/)
+
 [Watch all ten tasks](https://edem-ai.github.io/robosyn-rua-docs/benchmark.html) ·
 [Download frozen controllers](https://edem-ai.github.io/robosyn-rua-docs/downloads/robosyn-644.zip)
 
