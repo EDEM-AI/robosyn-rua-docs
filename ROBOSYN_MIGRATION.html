@@ -205,20 +205,33 @@
 <li class="toctree-l1"><a class="reference internal" href="agent-tutorial.html">Build a controller</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SETUP.html">Installation and paths</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="controllers.html">Verify and replay</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ROBOSYN.html">Run a RoboSyn experiment</a></li>
-<li class="toctree-l1"><a class="reference internal" href="GENSIM.html">GenSim Task1177</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PIPER.html">Physical Piper</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real2sim/README.html">Piper Real2Sim</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real2sim/INTEGRATION.html">Real2Sim integration</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ROBOSYN_RUA_RESEARCH_LOOP.html">Research loop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="NATIVE_EXECUTION.html">Controller sandbox</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ROBOSYN.html">RoboSynChallenge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Verify and replay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GENSIM.html">GenSim Task1177</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physical robots</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="PIPER.html">Piper setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_BRINGUP.html">Bring-up checklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_CAMERAS.html">Cameras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_STOP_AND_HOLD.html">Stop, hold and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_MINIMUM_MOTION_TEST.html">Minimum motion test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_AGENT_MOTION.html">Agent motion</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Real2Sim</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/README.html">Scene reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/AUTONOMOUS.html">Autonomous research</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/INTEGRATION.html">Harness integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/TROUBLESHOOTING.html">Troubleshooting</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
 <ul>
@@ -295,12 +308,45 @@ are unset. Existing Codex profiles work with their original
 </section>
 <section id="script-folder-changes">
 <h2>Script folder changes<a class="headerlink" href="#script-folder-changes" title="Link to this heading">¶</a></h2>
-<p>RoboSyn launch/setup/GPU scripts now live under <code class="docutils literal notranslate"><span class="pre">scripts/simulation-env/</span></code>.
-Physical Piper scripts live under <code class="docutils literal notranslate"><span class="pre">scripts/realistic-env/</span></code>. Shared harness
-entry points remain under <code class="docutils literal notranslate"><span class="pre">scripts/</span></code>. Update personal commands and scheduled jobs
-using the <a class="reference external" href="https://github.com/EDEM-AI/autoreal/blob/main/scripts/README.md#path-migration">script path migration tables (private repository)</a>.
-Upload the updated source and its callers together; changing documentation alone
-does not move scripts on a remote server.</p>
+<p>Update saved commands and scheduled jobs when you deploy a newer checkout.
+The specialized scripts moved into subdirectories. Shared launchers such as
+<code class="docutils literal notranslate"><span class="pre">scripts/start_auto_research_agent.sh</span></code> stay at the top level.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Purpose</p></th>
+<th class="head"><p>Current directory</p></th>
+<th class="head"><p>Examples</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Simulator setup, experiments and GPU checks</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/simulation-env/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robosyn.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">robosyn_agent.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">select_robosyn_gpu.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Piper commissioning and operator actions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/realistic-env/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">probe_piper_readonly.py</span></code>, <code class="docutils literal notranslate"><span class="pre">reply_operator.py</span></code>, <code class="docutils literal notranslate"><span class="pre">arm_robot.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Host and workspace checks</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/validation/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check_native_runtime.py</span></code>, <code class="docutils literal notranslate"><span class="pre">render_workspaces.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Session recovery</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/maintenance/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">repair_formal_scores.py</span></code>, <code class="docutils literal notranslate"><span class="pre">move_session_gpus.sh</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Provider setup and dashboard</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/optional/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dsh_account.py</span></code>, <code class="docutils literal notranslate"><span class="pre">run_operator_dashboard.sh</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For example, replace <code class="docutils literal notranslate"><span class="pre">scripts/piper/probe_piper_readonly.py</span></code> with
+<code class="docutils literal notranslate"><span class="pre">scripts/realistic-env/probe_piper_readonly.py</span></code>. Use <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">scripts/doctor.sh</span></code>
+to check the <a class="reference internal" href="NATIVE_EXECUTION.html"><span class="std std-doc">native runtime</span></a>. The older Docker check
+lives under <code class="docutils literal notranslate"><span class="pre">scripts/legacy/</span></code>.</p>
 </section>
 <section id="updating-from-the-earlier-wrapper">
 <h2>Updating from the earlier wrapper<a class="headerlink" href="#updating-from-the-earlier-wrapper" title="Link to this heading">¶</a></h2>

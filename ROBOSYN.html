@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="EmbodiChain GenSim task1177" href="GENSIM.html"><link rel="prev" title="Download, verify and replay frozen controllers" href="controllers.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Download, verify and replay frozen controllers" href="controllers.html"><link rel="prev" title="Native Agent and controller execution" href="NATIVE_EXECUTION.html">
 
     <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
         <title>Run a RoboSyn experiment - RoboSyn-RUA</title>
@@ -205,20 +205,33 @@
 <li class="toctree-l1"><a class="reference internal" href="agent-tutorial.html">Build a controller</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SETUP.html">Installation and paths</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="controllers.html">Verify and replay</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Run a RoboSyn experiment</a></li>
-<li class="toctree-l1"><a class="reference internal" href="GENSIM.html">GenSim Task1177</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PIPER.html">Physical Piper</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real2sim/README.html">Piper Real2Sim</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real2sim/INTEGRATION.html">Real2Sim integration</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ROBOSYN_RUA_RESEARCH_LOOP.html">Research loop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="NATIVE_EXECUTION.html">Controller sandbox</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">RoboSynChallenge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Verify and replay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GENSIM.html">GenSim Task1177</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physical robots</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="PIPER.html">Piper setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_BRINGUP.html">Bring-up checklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_CAMERAS.html">Cameras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_STOP_AND_HOLD.html">Stop, hold and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_MINIMUM_MOTION_TEST.html">Minimum motion test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_AGENT_MOTION.html">Agent motion</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Real2Sim</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/README.html">Scene reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/AUTONOMOUS.html">Autonomous research</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/INTEGRATION.html">Harness integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/TROUBLESHOOTING.html">Troubleshooting</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
 <ul>
@@ -306,7 +319,7 @@ section. All commands run from the repository root on the Linux server.</p>
 <td><p><a class="reference internal" href="goals/mixer_operating.html"><span class="std std-doc">Lift beaker → Transfer → Place → Operate toggle</span></a></p></td>
 <td><p>1500</p></td>
 </tr>
-<tr class="row-even"><td><p>TableRearrangement</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#table-rearrangement">Table Rearrangement</a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">table_rearrangement</span></code></p></td>
 <td><p><a class="reference internal" href="goals/table_rearrangement.html"><span class="std std-doc">Place fork → Place spoon beside plate</span></a></p></td>
 <td><p>1400</p></td>
@@ -397,6 +410,32 @@ bash<span class="w"> </span>scripts/simulation-env/robosyn.sh<span class="w"> </
 </div>
 <p>The checks above do not run a model or physical robot. The experiment launcher
 also selects and tests an available simulator GPU before starting the Agent.</p>
+<section id="table-rearrangement">
+<h3>Table Rearrangement<a class="headerlink" href="#table-rearrangement" title="Link to this heading">¶</a></h3>
+<p>Follow the <a class="reference internal" href="goals/table_rearrangement.html"><span class="std std-doc">stage requirements</span></a>
+to place the fork first. The spoon stage runs from the fork checkpoint and must
+preserve the fork placement. Both stages share the 1,400-step episode limit.</p>
+<p>After <a class="reference internal" href="#linux-setup">Linux setup</a>, check the task configuration and run a
+model-free simulator probe. The selector prints a GPU UUID after a successful
+reset, camera checks and a hold step.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/simulation-env/robosyn_env.sh
+<span class="nb">test</span><span class="w"> </span>-r<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_SOURCE</span><span class="s2">/configs/table_rearrangement/random/gym_config.json"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span><span class="w"> </span>scripts/simulation-env/select_robosyn_gpu.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>table_rearrangement<span class="w"> </span>--gpu<span class="w"> </span>auto
+</pre></div>
+</div>
+<p>To start research, replace <code class="docutils literal notranslate"><span class="pre">ROBOSYN_TASK=click_bell</span></code> with
+<code class="docutils literal notranslate"><span class="pre">ROBOSYN_TASK=table_rearrangement</span></code> in the <a class="reference internal" href="#run-with-gpt">GPT</a> or
+<a class="reference internal" href="#run-with-deepseek">DeepSeek</a> launch command.</p>
+<p>The native evaluator checks the fork at <strong>+16 cm</strong> and the spoon at <strong>−16 cm</strong>
+along Y relative to the plate. Each utensil must be within 2 cm of its target
+and no more than 5 cm above the plate origin. The evaluator ignores X alignment
+and orientation. Inspect <a class="reference internal" href="benchmark.html#task-catalog"><span class="std std-ref">the Table Rearrangement video</span></a>
+to assess those details.</p>
+<p>The frozen controller passed <strong>10/10</strong> held-out layouts in collection 644.
+It also passed one <a class="reference download internal" download="" href="results/replays-645.csv"><code class="xref download docutils literal notranslate"><span class="pre">development</span> <span class="pre">replay</span></code></a> in collection
+645. That replay is separate from the held-out score.</p>
+</section>
 </section>
 <section id="run-with-gpt">
 <h2>Run with GPT<a class="headerlink" href="#run-with-gpt" title="Link to this heading">¶</a></h2>
@@ -588,7 +627,7 @@ that failed before creating a conversation needs a fresh launch instead.</p>
 <code class="docutils literal notranslate"><span class="pre">task_complete</span></code> field mirrors it. Stages guide exploration and controller
 handoffs. A nonzero exit is recorded separately and cannot override the
 native flag. A final rate requires a verdict for every scheduled episode. Exit code zero alone
-does not establish task success. See the <a class="reference internal" href="benchmark.html"><span class="std std-doc">README results</span></a>
+does not establish task success. See the <a class="reference internal" href="benchmark.html"><span class="std std-doc">benchmark results</span></a>
 for the experiment summary and the <a class="reference internal" href="ROBOSYN_REFERENCE.html#scores-and-recordings"><span class="std std-ref">reference</span></a>
 for scoring details and stage logs.</p>
 </section>
@@ -613,23 +652,23 @@ bash<span class="w"> </span>scripts/simulation-env/check_shared_embodichain.sh
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="GENSIM.html">
+          <a class="next-page" href="controllers.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">EmbodiChain GenSim task1177</div>
+                <div class="title">Download, verify and replay frozen controllers</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="controllers.html">
+          <a class="prev-page" href="NATIVE_EXECUTION.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Download, verify and replay frozen controllers</div>
+                <div class="title">Native Agent and controller execution</div>
                 
               </div>
             </a>
@@ -663,7 +702,10 @@ bash<span class="w"> </span>scripts/simulation-env/check_shared_embodichain.sh
 <li><a class="reference internal" href="#">Run a RoboSyn experiment</a><ul>
 <li><a class="reference internal" href="#supported-tasks">Supported tasks</a></li>
 <li><a class="reference internal" href="#linux-setup">Linux setup</a></li>
-<li><a class="reference internal" href="#verify-and-run">Verify and run</a></li>
+<li><a class="reference internal" href="#verify-and-run">Verify and run</a><ul>
+<li><a class="reference internal" href="#table-rearrangement">Table Rearrangement</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#run-with-gpt">Run with GPT</a></li>
 <li><a class="reference internal" href="#run-with-deepseek">Run with DeepSeek</a></li>
 <li><a class="reference internal" href="#key-parameters">Key parameters</a></li>

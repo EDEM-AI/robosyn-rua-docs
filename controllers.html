@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Run a RoboSyn experiment" href="ROBOSYN.html"><link rel="prev" title="Setup" href="SETUP.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="EmbodiChain GenSim task1177" href="GENSIM.html"><link rel="prev" title="Run a RoboSyn experiment" href="ROBOSYN.html">
 
     <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
         <title>Download, verify and replay frozen controllers - RoboSyn-RUA</title>
@@ -205,20 +205,33 @@
 <li class="toctree-l1"><a class="reference internal" href="agent-tutorial.html">Build a controller</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SETUP.html">Installation and paths</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
-<ul class="current">
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Verify and replay</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ROBOSYN.html">Run a RoboSyn experiment</a></li>
-<li class="toctree-l1"><a class="reference internal" href="GENSIM.html">GenSim Task1177</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PIPER.html">Physical Piper</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real2sim/README.html">Piper Real2Sim</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real2sim/INTEGRATION.html">Real2Sim integration</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ROBOSYN_RUA_RESEARCH_LOOP.html">Research loop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="NATIVE_EXECUTION.html">Controller sandbox</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ROBOSYN.html">RoboSynChallenge</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Verify and replay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GENSIM.html">GenSim Task1177</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physical robots</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="PIPER.html">Piper setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_BRINGUP.html">Bring-up checklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_CAMERAS.html">Cameras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_STOP_AND_HOLD.html">Stop, hold and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_MINIMUM_MOTION_TEST.html">Minimum motion test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_AGENT_MOTION.html">Agent motion</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Real2Sim</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/README.html">Scene reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/AUTONOMOUS.html">Autonomous research</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/INTEGRATION.html">Harness integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/TROUBLESHOOTING.html">Troubleshooting</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
 <ul>
@@ -377,11 +390,9 @@ Save <a class="reference download internal" download="" href="downloads/robosyn-
 </section>
 <section id="prepare-for-replay">
 <h2>Prepare for replay<a class="headerlink" href="#prepare-for-replay" title="Link to this heading">¶</a></h2>
-<p>The remaining steps require access to the private source repository.
-Run these commands from the root of a RoboSyn-RUA checkout. For a new checkout,
-use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span> <span class="pre">https://github.com/EDEM-AI/autoreal.git</span> <span class="pre">RoboSyn-RUA</span></code> and
-<code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">RoboSyn-RUA</span></code>. If you downloaded the ZIP separately, set <code class="docutils literal notranslate"><span class="pre">ARCHIVE</span></code> to
-its path. Keep the same Bash session for the following steps.</p>
+<p>The remaining steps require the replay script from the private source repository.
+Run them in one Bash session from the root of your RoboSyn-RUA checkout.
+If you downloaded the ZIP separately, set <code class="docutils literal notranslate"><span class="pre">ARCHIVE</span></code> to its path.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">ARCHIVE</span><span class="o">=</span>examples/controllers/robosyn-644.zip
 <span class="nv">SHA</span><span class="o">=</span>a6b0e83be6a9678babae0e3074d0bcc1f07e4535b48063df34ad68cfe431026e
 <span class="nb">printf</span><span class="w"> </span><span class="s1">'%s  %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SHA</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ARCHIVE</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum<span class="w"> </span>--check<span class="w"> </span>-<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
@@ -469,23 +480,23 @@ collection, episode count and number of missing verdicts with each replay rate.<
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="ROBOSYN.html">
+          <a class="next-page" href="GENSIM.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Run a RoboSyn experiment</div>
+                <div class="title">EmbodiChain GenSim task1177</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="SETUP.html">
+          <a class="prev-page" href="ROBOSYN.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Setup</div>
+                <div class="title">Run a RoboSyn experiment</div>
                 
               </div>
             </a>

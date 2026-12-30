@@ -205,20 +205,33 @@
 <li class="toctree-l1"><a class="reference internal" href="agent-tutorial.html">Build a controller</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SETUP.html">Installation and paths</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="controllers.html">Verify and replay</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ROBOSYN.html">Run a RoboSyn experiment</a></li>
-<li class="toctree-l1"><a class="reference internal" href="GENSIM.html">GenSim Task1177</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PIPER.html">Physical Piper</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real2sim/README.html">Piper Real2Sim</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real2sim/INTEGRATION.html">Real2Sim integration</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ROBOSYN_RUA_RESEARCH_LOOP.html">Research loop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="NATIVE_EXECUTION.html">Controller sandbox</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ROBOSYN.html">RoboSynChallenge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Verify and replay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GENSIM.html">GenSim Task1177</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physical robots</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="PIPER.html">Piper setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_BRINGUP.html">Bring-up checklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_CAMERAS.html">Cameras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_STOP_AND_HOLD.html">Stop, hold and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_MINIMUM_MOTION_TEST.html">Minimum motion test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_AGENT_MOTION.html">Agent motion</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Real2Sim</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/README.html">Scene reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/AUTONOMOUS.html">Autonomous research</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/INTEGRATION.html">Harness integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/TROUBLESHOOTING.html">Troubleshooting</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
 <ul>
@@ -357,12 +370,12 @@ live model calls. RoboSynChallenge supplies the final verdict for each episode.<
 <td><p><a class="reference internal" href="GENSIM.html"><span class="std std-doc">Bundle and scoring requirements</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>Dual-arm Piper</p></td>
-<td><p>Inspect hardware and camera state before operator-supervised experiments</p></td>
-<td><p><a class="reference internal" href="PIPER.html#create-a-read-only-trial-first"><span class="std std-ref">Read-only first trial</span></a></p></td>
+<td><p>Inspect the robot and its camera streams</p></td>
+<td><p><a class="reference internal" href="PIPER.html#create-a-read-only-trial-first"><span class="std std-ref">Read-only trial</span></a> · <a class="reference internal" href="PIPER_CAMERAS.html"><span class="std std-doc">Cameras</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Piper Real2Sim</p></td>
-<td><p>Reconstruct a scene from recorded observations and test it in simulation</p></td>
-<td><p><a class="reference internal" href="real2sim/README.html#runtime-setup"><span class="std std-ref">Offline workflow</span></a></p></td>
+<td><p>Reconstruct a recorded scene and test it in simulation</p></td>
+<td><p><a class="reference internal" href="real2sim/README.html#runtime-setup"><span class="std std-ref">Reconstruction</span></a> · <a class="reference internal" href="real2sim/AUTONOMOUS.html"><span class="std std-doc">Autonomous research</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -371,6 +384,17 @@ live model calls. RoboSynChallenge supplies the final verdict for each episode.<
 <a class="reference internal" href="ROBOSYN.html#linux-setup"><span class="std std-ref">project setup</span></a> for this checkout. The upstream
 <a class="reference external" href="https://dexforce.github.io/EmbodiChain/main/index.html">EmbodiChain documentation</a>
 covers simulation concepts and additional tasks.</p>
+</section>
+<section id="working-with-piper">
+<h2>Working with Piper<a class="headerlink" href="#working-with-piper" title="Link to this heading">¶</a></h2>
+<p>For a physical robot, review the <a class="reference internal" href="PIPER_BRINGUP.html"><span class="std std-doc">bring-up checklist</span></a>
+and <a class="reference internal" href="PIPER_STOP_AND_HOLD.html"><span class="std std-doc">stop, hold and recovery procedures</span></a> with the
+operator. The <a class="reference internal" href="PIPER_MINIMUM_MOTION_TEST.html"><span class="std std-doc">minimum motion test</span></a> describes
+what evidence an operator needs before enabling <a class="reference internal" href="PIPER_AGENT_MOTION.html"><span class="std std-doc">agent motion</span></a>.</p>
+<p>For recorded data, start with <a class="reference internal" href="real2sim/README.html"><span class="std std-doc">scene reconstruction</span></a>.
+Use <a class="reference internal" href="real2sim/TROUBLESHOOTING.html"><span class="std std-doc">Real2Sim troubleshooting</span></a> to investigate
+grasp failures or check whether a switch moved because of physical contact.
+The <a class="reference internal" href="real2sim/INTEGRATION.html"><span class="std std-doc">integration guide</span></a> covers handoffs between stages.</p>
 </section>
 <section id="results-and-resources">
 <h2>Results and resources<a class="headerlink" href="#results-and-resources" title="Link to this heading">¶</a></h2>
@@ -391,11 +415,18 @@ receives an update only when the validated site changes. The framework source
 stays in the private repository.</p>
 <p>From the repository root, use a separate Python 3.12 environment. The build
 collects the Markdown guides, task goals, recordings and controller archive
-into a static site. Open <code class="docutils literal notranslate"><span class="pre">build/docs/index.html</span></code> in a browser.</p>
+into a static site. Open <code class="docutils literal notranslate"><span class="pre">build/docs/index.html</span></code> in a browser.
+To check the same files that go to GitHub Pages, run the final command
+with a fresh output directory.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv-docs
 .venv-docs/bin/python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>docs/requirements.txt
 .venv-docs/bin/python<span class="w"> </span>docs/build.py<span class="w"> </span>build/docs
+.venv-docs/bin/python<span class="w"> </span>docs/build_public.py<span class="w"> </span>build/public
 </pre></div>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
 </div>
 <div class="toctree-wrapper compound">
 </div>
@@ -456,6 +487,7 @@ into a static site. Open <code class="docutils literal notranslate"><span class=
 <li><a class="reference internal" href="#getting-started">Getting started</a></li>
 <li><a class="reference internal" href="#how-the-research-loop-works">How the research loop works</a></li>
 <li><a class="reference internal" href="#environments">Environments</a></li>
+<li><a class="reference internal" href="#working-with-piper">Working with Piper</a></li>
 <li><a class="reference internal" href="#results-and-resources">Results and resources</a></li>
 <li><a class="reference internal" href="#build-the-documentation">Build the documentation</a><ul>
 </ul>

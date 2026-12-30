@@ -205,20 +205,33 @@
 <li class="toctree-l1"><a class="reference internal" href="agent-tutorial.html">Build a controller</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SETUP.html">Installation and paths</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="controllers.html">Verify and replay</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ROBOSYN.html">Run a RoboSyn experiment</a></li>
-<li class="toctree-l1"><a class="reference internal" href="GENSIM.html">GenSim Task1177</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PIPER.html">Physical Piper</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real2sim/README.html">Piper Real2Sim</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real2sim/INTEGRATION.html">Real2Sim integration</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="ARCHITECTURE.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ROBOSYN_RUA_RESEARCH_LOOP.html">Research loop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="NATIVE_EXECUTION.html">Controller sandbox</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ROBOSYN.html">RoboSynChallenge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="controllers.html">Verify and replay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GENSIM.html">GenSim Task1177</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physical robots</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="PIPER.html">Piper setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_BRINGUP.html">Bring-up checklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_CAMERAS.html">Cameras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_STOP_AND_HOLD.html">Stop, hold and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_MINIMUM_MOTION_TEST.html">Minimum motion test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PIPER_AGENT_MOTION.html">Agent motion</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Real2Sim</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/README.html">Scene reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/AUTONOMOUS.html">Autonomous research</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/INTEGRATION.html">Harness integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real2sim/TROUBLESHOOTING.html">Troubleshooting</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
 <ul>
@@ -288,20 +301,12 @@ headless Vulkan support and bubblewrap. No model account or physical robot is
 needed.</p>
 <section id="check-the-controller">
 <h2>Check the controller<a class="headerlink" href="#check-the-controller" title="Link to this heading">¶</a></h2>
-<p>The following walkthrough uses the private source repository. Anyone can
-<a class="reference internal" href="controllers.html#download"><span class="std std-ref">download the ZIP and verify its contents</span></a>
-without repository access.</p>
-<p>Use a checkout that includes the <a class="reference download internal" download="" href="downloads/robosyn-644.zip"><code class="xref download docutils literal notranslate"><span class="pre">frozen</span> <span class="pre">archive</span></code></a>.
-If the archive is missing from your checkout, download it here and set
-<code class="docutils literal notranslate"><span class="pre">ARCHIVE</span></code> below to the file you saved.
-The repository still uses <code class="docutils literal notranslate"><span class="pre">autoreal</span></code> in its Git URL. If you already have the
-project, start at its root and skip the clone.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/EDEM-AI/autoreal.git<span class="w"> </span>RoboSyn-RUA
-<span class="nb">cd</span><span class="w"> </span>RoboSyn-RUA
-</pre></div>
-</div>
-<p>Run the remaining commands in one Bash session. Python 3.12 can inspect the
-archive without installing any project dependencies.</p>
+<p>Anyone can <a class="reference internal" href="controllers.html#download"><span class="std std-ref">download and verify the archive</span></a>
+with Python 3.12. The replay script requires access to the private source
+repository.</p>
+<p>Start in the root of your RoboSyn-RUA checkout and use one Bash session.
+If your checkout lacks the <a class="reference download internal" download="" href="downloads/robosyn-644.zip"><code class="xref download docutils literal notranslate"><span class="pre">frozen</span> <span class="pre">archive</span></code></a>,
+download it and set <code class="docutils literal notranslate"><span class="pre">ARCHIVE</span></code> to the saved file below.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">ARCHIVE</span><span class="o">=</span>examples/controllers/robosyn-644.zip
 <span class="nv">SHA</span><span class="o">=</span>a6b0e83be6a9678babae0e3074d0bcc1f07e4535b48063df34ad68cfe431026e
 python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import hashlib, pathlib, sys</span>

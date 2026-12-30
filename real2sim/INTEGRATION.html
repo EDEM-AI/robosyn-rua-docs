@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Architecture" href="../ARCHITECTURE.html"><link rel="prev" title="Piper Real2Sim in RoboSyn-RUA" href="README.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Real2Sim troubleshooting" href="TROUBLESHOOTING.html"><link rel="prev" title="Autonomous Mixer reconstruction" href="AUTONOMOUS.html">
 
     <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
-        <title>Real2Sim integration with the common Harness - RoboSyn-RUA</title>
+        <title>ClickBell simulation and controller transfer - RoboSyn-RUA</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -205,20 +205,33 @@
 <li class="toctree-l1"><a class="reference internal" href="../agent-tutorial.html">Build a controller</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../SETUP.html">Installation and paths</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">How-to guides</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../controllers.html">Verify and replay</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN.html">Run a RoboSyn experiment</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../GENSIM.html">GenSim Task1177</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../PIPER.html">Physical Piper</a></li>
-<li class="toctree-l1"><a class="reference internal" href="README.html">Piper Real2Sim</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Real2Sim integration</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../ARCHITECTURE.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ROBOSYN_RUA_RESEARCH_LOOP.html">Research loop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../NATIVE_EXECUTION.html">Controller sandbox</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ROBOSYN.html">RoboSynChallenge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../controllers.html">Verify and replay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GENSIM.html">GenSim Task1177</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physical robots</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER.html">Piper setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER_BRINGUP.html">Bring-up checklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER_CAMERAS.html">Cameras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER_STOP_AND_HOLD.html">Stop, hold and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER_MINIMUM_MOTION_TEST.html">Minimum motion test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PIPER_AGENT_MOTION.html">Agent motion</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Real2Sim</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="README.html">Scene reconstruction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AUTONOMOUS.html">Autonomous research</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Harness integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TROUBLESHOOTING.html">Troubleshooting</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
 <ul>
@@ -279,275 +292,133 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="real2sim-integration-with-the-common-harness">
-<h1>Real2Sim integration with the common Harness<a class="headerlink" href="#real2sim-integration-with-the-common-harness" title="Link to this heading">¶</a></h1>
-<p>The latest working source from <code class="docutils literal notranslate"><span class="pre">real2sim/piper</span></code>, including the asset-reuse and
-switch-integrity fixes, is integrated locally on <code class="docutils literal notranslate"><span class="pre">integration/real-sim-loop</span></code>.
-It preserves the current Piper driver, official joint ranges, RoboSyn backend and
-cross-session research memory. Original worktrees are unchanged.</p>
+          <section id="clickbell-simulation-and-controller-transfer">
+<h1>ClickBell simulation and controller transfer<a class="headerlink" href="#clickbell-simulation-and-controller-transfer" title="Link to this heading">¶</a></h1>
+<p><a id="real2sim-integration-with-the-common-harness"></a>
+<a id="connected-flow"></a></p>
+<p>RoboSyn-RUA can reconstruct a ClickBell scene from Piper RGB-D observations, develop a controller in that scene and transfer the controller to the physical robot for further testing. Choose the entry point that matches your inputs.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>You have</p></th>
+<th class="head"><p>Start with</p></th>
+<th class="head"><p>Hardware access</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A recorded Mixer episode</p></td>
+<td><p><a class="reference internal" href="README.html"><span class="std std-doc">Offline reconstruction</span></a></p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-odd"><td><p>A ClickBell scene bundle and simulator settings</p></td>
+<td><p><a class="reference internal" href="#interactive-simulation">Interactive simulation</a></p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>A commissioned Piper setup and current calibration</p></td>
+<td><p><a class="reference internal" href="#complete-clickbell-research-workflow">Fresh capture</a></p></td>
+<td><p>Reads cameras and robot feedback during preparation</p></td>
+</tr>
+<tr class="row-odd"><td><p>A completed ClickBell simulation session</p></td>
+<td><p><a class="reference internal" href="#transfer-a-completed-simulation">Controller transfer</a></p></td>
+<td><p>None during transfer preparation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="commands"></a></p>
 <section id="complete-clickbell-research-workflow">
 <h2>Complete ClickBell research workflow<a class="headerlink" href="#complete-clickbell-research-workflow" title="Link to this heading">¶</a></h2>
-<p>The primary workflow is now <strong>fresh real RGB-D capture → Real2Sim reconstruction
-→ controller development in simulation → refinement on the real robot →
-verification with the frozen controller</strong>. <code class="docutils literal notranslate"><span class="pre">start_sim_piper.sh</span></code> remains a simulation-stage entry point and
-<code class="docutils literal notranslate"><span class="pre">run_real_candidate.py</span></code> remains a frozen replay/diagnostic tool; neither alone is
-the full research loop.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/RoboSyn-RUA"</span>
-./scripts/start_real_sim.sh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--settings<span class="w"> </span>runtime/real-sim-settings/click-bell.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--arm-real
-</pre></div>
-</div>
-<p>This operator command authorizes arming when the workflow reaches real research.
-Before that, capture is read-only and the Agent controls only simulation. The real
-backend waits for an operator scene reset, and later resets are manual too. Without
-<code class="docutils literal notranslate"><span class="pre">--arm-real</span></code>, use the existing <code class="docutils literal notranslate"><span class="pre">arm_robot.py</span></code> command for the printed REAL_SESSION.
-Existing hardware motion/feedback limits remain the backend’s responsibility.</p>
-<p>The loop uses the current trusted calibration in its own backend snapshot. It
-does not overwrite global settings. Capture, calibration, SceneBundle, simulation
-session and real session are linked in <code class="docutils literal notranslate"><span class="pre">loop.json</span></code> under the printed REAL_SIM_LOOP.
-Native button geometry/dynamics remain priors, not a measured digital twin.
-<code class="docutils literal notranslate"><span class="pre">examples/real-sim-click-bell.json</span></code> lists the portable settings fields; the runtime
-settings above contain this machine’s actual paths and no model credentials.</p>
-<p>Leave <code class="docutils literal notranslate"><span class="pre">native_library_path</span></code> empty to use the system NVIDIA libraries. The current
-host driver is 580.178.04; the earlier 580.173.02 override is obsolete. If a resumed
-loop still contains an override, the launcher probes it with <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> before
-applying it. Missing or incompatible overrides are skipped with a warning, and
-their inherited copies are removed from LD_LIBRARY_PATH. The simulator still
-performs its normal native initialization; this probe is not a rendering test.</p>
-<p>The simulation Agent creates/refines and submits a Controller through the common
-Harness. The exported code is copied to the real Agent’s
-<code class="docutils literal notranslate"><span class="pre">code/transferred_controller/</span></code>; the source package stays immutable. The real Agent
-reads <code class="docutils literal notranslate"><span class="pre">memory/CONTROLLER_HANDOFF.md</span></code>, observes the real scene, executes components
-or the program, diagnoses errors and edits that transferred Controller and its helpers. It can
-save partial results/failures, request scene resets, and try again. After real
-success it registers/rehearses the revised program and submits for two frozen
-formal trials, without a model making the individual motion decisions. Revised
-code, results and experience are retained; <code class="docutils literal notranslate"><span class="pre">real-controller/skill_package.json</span></code>
-is real-verified only when both real formal trials succeed. An unsuccessful formal
-result remains unverified and is not reported as a completed physical task.</p>
-<p>A handoff overrides the manual-solve-first workflow, including when
-<code class="docutils literal notranslate"><span class="pre">manual_success_confirmed</span></code> is false. <code class="docutils literal notranslate"><span class="pre">status.controller_handoff</span></code> identifies the
-source program and reports literal Piper tool references absent from the current
-contract as compatibility hints. The Agent tests compatible parts, records failures
-and adapts the transferred project before testing the whole program. Registration
-and execution retain the source package hashes and use
-<code class="docutils literal notranslate"><span class="pre">code/transferred_controller</span></code>; old unrelated bundles cannot become the transferred
-program’s formal submission. These provenance checks do not prove semantic reuse;
-the experiment trace and code revisions show what was actually tested and changed.
-Resuming refreshes handoff guidance without overwriting the Agent’s code edits.</p>
-<p>Simulation and real use one executable Controller revision, not two implementations
-with matching directory names. Registration records its parent revision and a diff
-against the immutable simulation baseline in <code class="docutils literal notranslate"><span class="pre">output/controller-revisions/</span></code>.
-For a simulation handoff, <code class="docutils literal notranslate"><span class="pre">rehearse</span></code> first runs the exact registered bytes twice
-through the original sim_piper configuration, without an Agent or model calls.
-Only a successful regression allows the real rehearsal to start; a failed source
-test leaves the real scene and its episode allowance untouched. Its report and
-run artifacts are retained for the Agent to diagnose and incrementally fix the
-shared program. Source simulator infrastructure failures can be retried without
-changing code; a deterministic task failure requires a revision or scene change.
-Changing the registered code or source scene/configuration invalidates the result.
-The formal workers and exported result retain that exact revision’s simulation
-receipt alongside real results. Historical frozen packages remain separate,
-immutable evidence; they are not separately maintained sim/real controllers.</p>
-<p>Normal Agent turns continue while exploration is open, without the old three-turn
-continuation cap. Provider failure retries, native step budgets and the configured
-20 exploration episodes per domain still apply. All stages use the RoboSyn-RUA
-harness and MCP tools. There is no second robot service or task-specific motion API.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Read-only capture + reconstruction + config preparation, with no model or motion.</span>
-./scripts/start_real_sim.sh<span class="w"> </span>--settings<span class="w"> </span>runtime/real-sim-settings/click-bell.json<span class="w"> </span>--prepare-only
-
-<span class="c1"># Continue the same loop from its checkpoint; keep completed capture/reconstruction.</span>
-./scripts/start_real_sim.sh<span class="w"> </span>--resume<span class="w"> </span>/path/printed/as/REAL_SIM_LOOP<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span><span class="w"> </span>--arm-real
-
-<span class="c1"># Continue a standalone simulation's successful frozen Controller on real hardware.</span>
-<span class="c1"># Reuses its EpisodeManifest, SceneBundle and program; no repeated sim research.</span>
-./scripts/start_real_sim.sh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--settings<span class="w"> </span>runtime/real-sim-settings/click-bell.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--from-sim-session<span class="w"> </span>/path/to/completed/sim-session<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span><span class="w"> </span>--arm-real
-
-<span class="c1"># Answer a reset request in another terminal, using the printed REAL_SESSION.</span>
-.venv/bin/python<span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_SESSION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--scene-id<span class="w"> </span>click-bell-real-trial-1
-</pre></div>
-</div>
-<p>For a fresh reconstruction, start a new loop; a resumed loop preserves its input
-scene version and edited Agent workspaces. <code class="docutils literal notranslate"><span class="pre">--prepare-only</span></code> may open cameras/CAN
-for read-only feedback but sends no movement commands. A stopped/error stage stays
-at that checkpoint; the next resume does not silently recapture or discard code.
-With <code class="docutils literal notranslate"><span class="pre">--from-sim-session</span> <span class="pre">--prepare-only</span></code>, only the verified handoff and real-stage
-configuration are prepared: no cameras/CAN, model or simulator are opened. The
-source simulation remains immutable; current real calibration is saved separately.</p>
-<p>The earlier <code class="docutils literal notranslate"><span class="pre">20261110T125940Z_sim_piper_7f1f0a</span></code> startup failure was a simulator
-source-path propagation bug: the Frontend resets host PYTHONPATH, dropping the
-EmbodiChain source. Launchers now pass EMBODICHAIN_SOURCE separately and workers
-construct their own import paths. An actual Frontend/MCP/native-worker regression
-test exercises this route without a language-model call.</p>
-</section>
-<section id="connected-flow">
-<h2>Connected flow<a class="headerlink" href="#connected-flow" title="Link to this heading">¶</a></h2>
-<p>Recorded Piper RGB-D and telemetry → offline reconstruction episode → estimated
-scene and shared assets → kinematic or physics replay → fidelity/task reports.</p>
-<p><code class="docutils literal notranslate"><span class="pre">services/real2sim/benchmark.py</span></code> registers the offline service with the current
-Backend registry. It shares native Agent launchers, <code class="docutils literal notranslate"><span class="pre">Context</span></code>, MCP auditing,
-episode cleanup and persistent research memory. The workspace contains the current
-shared API plus the Real2Sim instructions, lessons and tools. Discovery and
-<code class="docutils literal notranslate"><span class="pre">--prepare-only</span></code> do not import simulator or hardware runtimes.</p>
-<p>Start an offline <code class="docutils literal notranslate"><span class="pre">start_episode</span></code> before reconstruction tools. Source recordings
-are read-only inputs; generated files live under this session’s
-<code class="docutils literal notranslate"><span class="pre">agent-workspace/output/real2sim</span></code>. Tool replies retain artifact paths so the next
-operation can consume the same version. Worker receipts keep logs and hashes.</p>
-<p>This service evaluates reconstruction acceptance separately from real robot task
-success. It has no physical movement, operator arming or robot-controller formal
-submission tools. It cannot replace an interactive simulated robot backend.</p>
-</section>
-<section id="commands">
-<h2>Commands<a class="headerlink" href="#commands" title="Link to this heading">¶</a></h2>
-<p>Use the existing shared host environment and separate simulation environment.
-The optional host dependency uses the same OpenCV distribution as physical Piper:</p>
+<p>Start at the repository root with the <a class="reference internal" href="README.html#runtime-setup"><span class="std std-ref">host and simulation environments</span></a>. Copy <code class="docutils literal notranslate"><span class="pre">examples/real-sim-click-bell.json</span></code> to an operator settings file. Set the robot interpreter, real backend options, calibration results, simulator interpreter, EmbodiChain and RoboSynChallenge source directories, and GPU. Use the interpreter inside each virtual environment. Keep provider credentials separate.</p>
+<p>Before connecting to the robot, review the <a class="reference internal" href="../PIPER_BRINGUP.html"><span class="std std-doc">Piper bring-up checklist</span></a>
+and <a class="reference internal" href="../PIPER_STOP_AND_HOLD.html"><span class="std std-doc">stop and recovery requirements</span></a>. A simulation
+result never grants permission to move the physical robot.</p>
+<p><strong>Fresh capture accesses the hardware.</strong> The following preparation command may open cameras and CAN for read-only feedback. It reconstructs the scene and prepares the next stage without sending motion commands or calling a model.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/host_env.sh
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-r<span class="w"> </span>requirements-real2sim.txt
-
-<span class="c1"># Local inspection: no model call and no GPU needed.</span>
-<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>services.real2sim<span class="w"> </span>--settings<span class="w"> </span>/path/settings.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output-root<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/real2sim/manual"</span><span class="w"> </span>inspect-recordings
-
-<span class="c1"># Prepare an autonomous Mixer reconstruction workspace; no model or simulator starts.</span>
-./scripts/start_real2sim.sh<span class="w"> </span>--settings<span class="w"> </span>/path/settings.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--manifest<span class="w"> </span>SESSION/recordings/RECORDING/manifest.json<span class="w"> </span>--prepare-only
-
-<span class="c1"># Run with the configured provider after choosing actual source/runtime paths.</span>
-./scripts/start_real2sim.sh<span class="w"> </span>--settings<span class="w"> </span>/path/settings.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--manifest<span class="w"> </span>SESSION/recordings/RECORDING/manifest.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span>
+<span class="nv">LOOP_SETTINGS</span><span class="o">=</span>/path/to/click-bell.json
+bash<span class="w"> </span>scripts/start_real_sim.sh<span class="w"> </span>--settings<span class="w"> </span><span class="s2">"</span><span class="nv">$LOOP_SETTINGS</span><span class="s2">"</span><span class="w"> </span>--prepare-only
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">examples/real2sim.json</span></code> lists the required paths. Each existing simulator,
-Blender and model path can remain outside this checkout. <code class="docutils literal notranslate"><span class="pre">asset_library_root</span></code>
-selects shared generated assets; set it to the desired persistent data location.
-The autonomous Mixer goal still requires its measured observations and physics
-acceptance; the general intake/support-patch tools do not claim full reconstruction.</p>
+<p>Save the printed <code class="docutils literal notranslate"><span class="pre">REAL_SIM_LOOP</span></code> directory. Its <code class="docutils literal notranslate"><span class="pre">loop.json</span></code> tracks the capture, calibration snapshot, scene bundle and linked sessions. Check the scene and calibration before continuing. A resume keeps the same scene and workspace edits. Start a new loop when the layout changes.</p>
+<p>To continue the prepared loop with the research agent, use the printed directory and a private provider key. This workflow can progress from simulation to physical research. Keep the physical robot under operator supervision.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">LOOP</span><span class="o">=</span>/path/to/printed/loop
+<span class="nv">KEY_FILE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span>
+bash<span class="w"> </span>scripts/start_real_sim.sh<span class="w"> </span>--resume<span class="w"> </span><span class="s2">"</span><span class="nv">$LOOP</span><span class="s2">"</span><span class="w"> </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$KEY_FILE</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>The command leaves arming to the operator. The optional <code class="docutils literal notranslate"><span class="pre">--arm-real</span></code> flag authorizes arming on entry to real research. The operator must still handle scene resets. Use the simulation-only entry point below to keep the entire run offline.</p>
+<p><a id="clickbell-captured-scene-interactive-simulation-real-trial"></a></p>
 </section>
-<section id="clickbell-captured-scene-interactive-simulation-real-trial">
-<h2>ClickBell: captured scene → interactive simulation → real trial<a class="headerlink" href="#clickbell-captured-scene-interactive-simulation-real-trial" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">services/sim_piper</span></code> loads an observation-derived SceneBundle into the existing
-EmbodiChain CobotMagic model and native RoboSyn ClickBell physics. It reuses
-Piper’s public tool schemas, FK/IK, RGB-D publication and gripper helper; virtual
-devices replace CAN and RealSense. It is separate from the randomized RoboSyn
-benchmark and the offline Mixer reconstruction goal. No expert trajectory runs.</p>
-<p>The platform_1 scene starts from the current 2026-11-10 RGB-D capture and the new
-cam_high calibration. Wrist extrinsics keep their recorded older sources. The
-bell location and support plane are estimated from the images/depth; geometry
-and spring dynamics reuse native button assets as priors. This is not a measured
-digital twin. SceneBundle files, calibration and asset hashes pin the candidate.
-Unparented native Camera poses accept OpenCV axes and convert them internally;
-attached cameras require OpenGL local poses. The diagnostic compares actual
-sensor geometry with the shared Piper geometry to catch double conversion.</p>
-<p>The repository’s existing real-Piper controller remains an editable candidate
-under <code class="docutils literal notranslate"><span class="pre">code/prior_click_bell</span></code> in new simulation workspaces. The experiment Agent
-must diagnose its applicability and generate/refine its own perception, motion
-helpers and Controller. A right-wrist-only initial detector may require a new
-viewpoint when starting from home. Object poses, masks and button-joint state
-are not available as control inputs. Robot-base transforms are public geometry.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/RoboSyn-RUA"</span>
-
-<span class="c1"># Repeat the model-free native integration diagnostic (does not move hardware).</span>
-./scripts/start_sim_piper.sh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--settings<span class="w"> </span>runtime/sim-piper-scenes/click-bell-platform1-20261110-v3/runtime-settings.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--doctor
-
-<span class="c1"># Launch DeepSeek research in the reconstructed scene.</span>
-./scripts/start_sim_piper.sh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--settings<span class="w"> </span>runtime/sim-piper-scenes/click-bell-platform1-20261110-v3/runtime-settings.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span>
+<section id="interactive-simulation">
+<h2>Interactive simulation<a class="headerlink" href="#interactive-simulation" title="Link to this heading">¶</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">sim_piper</span></code> with an existing runtime settings file containing the captured <code class="docutils literal notranslate"><span class="pre">scene_bundle</span></code> and simulator paths. Virtual devices implement the Piper observation and control interfaces. The agent sees RGB-D and robot feedback. Object poses, segmentation masks and button-joint state are unavailable as control inputs.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SIM_SETTINGS</span><span class="o">=</span>/path/to/runtime-settings.json
+bash<span class="w"> </span>scripts/start_sim_piper.sh<span class="w"> </span>--settings<span class="w"> </span><span class="s2">"</span><span class="nv">$SIM_SETTINGS</span><span class="s2">"</span><span class="w"> </span>--doctor
 </pre></div>
 </div>
-<p>The settings file names the separate simulator Python, source trees and optional
-native-library directory; it contains no credentials. Keep the venv interpreter
-path instead of resolving its symlink. The launcher prints the session root.
-Resume an interrupted run with the same settings plus <code class="docutils literal notranslate"><span class="pre">--resume</span> <span class="pre">/path/to/session</span></code>;
-this retains the Agent workspace, conversation, code, notes and experiment state.
-Research has no launcher wall/model-call cap; each native episode has 5000 steps
-and this first configuration has 20 exploration episodes. Reset starts the same
-captured layout. Two formal runs execute frozen code without an LLM. Repeated
-resets test repeatability in that layout, not generalization to new real scenes.</p>
-<p>After submission, the launcher exports <code class="docutils literal notranslate"><span class="pre">transfer-candidate/skill_package.json</span></code>
-and immutable <code class="docutils literal notranslate"><span class="pre">code/</span></code>. It records scene/controller/calibration versions and
-simulation results and explicitly marks real verification pending. A candidate,
-including unsuccessful simulation evidence, is searchable from real-Piper
-experience memory as <strong>unverified</strong>. It never widens physical permissions.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Optional manual export after a completed/resumed simulation session.</span>
-.venv/bin/python<span class="w"> </span>scripts/export_sim_piper_candidate.py<span class="w"> </span>--session<span class="w"> </span>/path/to/sim-session
-
-<span class="c1"># Prepare the physical frozen-code trial; no hardware connection or LLM call.</span>
-.venv/bin/python<span class="w"> </span>scripts/run_real_candidate.py<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--candidate<span class="w"> </span>/path/to/sim-session/transfer-candidate/skill_package.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--backend-options<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/artifacts/config/piper_click_bell_right_workspace_candidate.json"</span><span class="w"> </span><span class="se">\</span>
+<p>The diagnostic initializes the native simulator and checks sensor geometry and motion without a model call or hardware access. Review <code class="docutils literal notranslate"><span class="pre">diagnostic.json</span></code> next to the printed <code class="docutils literal notranslate"><span class="pre">CONFIGURATION</span></code> file. Use <code class="docutils literal notranslate"><span class="pre">--prepare-only</span></code> in place of <code class="docutils literal notranslate"><span class="pre">--doctor</span></code> to inspect the workspace without starting the simulator.</p>
+<p>To launch controller research in this scene, run the following command.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">KEY_FILE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/robosyn-rua/deepseek.key"</span>
+bash<span class="w"> </span>scripts/start_sim_piper.sh<span class="w"> </span>--settings<span class="w"> </span><span class="s2">"</span><span class="nv">$SIM_SETTINGS</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--agent-key-file<span class="w"> </span><span class="s2">"</span><span class="nv">$KEY_FILE</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>Resume an interrupted agent run by adding <code class="docutils literal notranslate"><span class="pre">--resume</span> <span class="pre">/path/to/sim-session</span></code> with the original settings. The standalone launcher allows 20 exploration episodes and two frozen formal trials. Repeated resets test the same captured layout. The estimated support plane and bell location come from observations, while button geometry and spring dynamics use RoboSyn priors.</p>
+<p>After submission, look for <code class="docutils literal notranslate"><span class="pre">REAL_TRIAL_CANDIDATE</span></code> and <code class="docutils literal notranslate"><span class="pre">transfer-candidate/skill_package.json</span></code> in the simulation session. <code class="docutils literal notranslate"><span class="pre">CANDIDATE_PENDING</span></code> explains why export is incomplete. Check both formal results before transfer.</p>
+</section>
+<section id="transfer-a-completed-simulation">
+<h2>Transfer a completed simulation<a class="headerlink" href="#transfer-a-completed-simulation" title="Link to this heading">¶</a></h2>
+<p>Use the same <code class="docutils literal notranslate"><span class="pre">LOOP_SETTINGS</span></code> file as the <a class="reference internal" href="#complete-clickbell-research-workflow">capture workflow</a>.
+A standalone session with two successful formal trials can supply the original episode manifest, scene bundle and frozen program. This preparation step skips recapture, simulator execution and model calls. It does not connect to the robot.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>scripts/start_real_sim.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--settings<span class="w"> </span><span class="s2">"</span><span class="nv">$LOOP_SETTINGS</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-sim-session<span class="w"> </span>/path/to/completed/sim-session<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--prepare-only
-
-<span class="c1"># Use the REAL_SESSION path printed above. These are operator-started steps.</span>
-.venv/bin/python<span class="w"> </span>scripts/realistic-env/arm_robot.py<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_SESSION</span><span class="s2">"</span><span class="w"> </span>arm
-.venv/bin/python<span class="w"> </span>scripts/run_real_candidate.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_SESSION</span><span class="s2">"</span>
 </pre></div>
 </div>
-<p>The physical trial requests a scene reset through the existing operator channel.
-Reply from another terminal with a unique scene identity, for example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.venv/bin/python<span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span>--session<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_SESSION</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--scene-id<span class="w"> </span>click-bell-real-validation-1
+<p>Use the new <code class="docutils literal notranslate"><span class="pre">REAL_SIM_LOOP</span></code> directory in the resume command above. The source package stays immutable. The real agent reads <code class="docutils literal notranslate"><span class="pre">memory/CONTROLLER_HANDOFF.md</span></code> and adapts the working copy in <code class="docutils literal notranslate"><span class="pre">code/transferred_controller/</span></code>. Controller revisions and differences from the original are recorded in <code class="docutils literal notranslate"><span class="pre">output/controller-revisions/</span></code>.</p>
+<p>For a separate frozen-code diagnostic, prepare a trial directly from the exported package. This command stops before hardware access and does not start editable research.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/run_real_candidate.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--candidate<span class="w"> </span>/path/to/sim-session/transfer-candidate/skill_package.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backend-options<span class="w"> </span>/path/to/real-backend-options.json<span class="w"> </span>--prepare-only
 </pre></div>
 </div>
-<p>The physical recording, MCP trace, commands and evaluator result remain attached
-to the trial. Real outcomes and failures enter the real experience store. A
-second operator reset can run the same frozen bundle again; only two successful
-real trials set <code class="docutils literal notranslate"><span class="pre">real_task_verified</span></code> in <code class="docutils literal notranslate"><span class="pre">real_verification_result.json</span></code>. This
-receipt is distinct from a library merge or generalization claim. Simulation
-native success uses 4.8 mm press displacement; real success follows the real
-task’s contact/visual evidence policy. Controller assessment is stored separately
-from native simulation truth. No full press or sim-to-real success should be
-inferred from the free-space diagnostic alone.</p>
 </section>
-<section id="local-verification-on-2026-11-10">
-<h2>Local verification on 2026-11-10<a class="headerlink" href="#local-verification-on-2026-11-10" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>174 reconstruction, memory and native-launch tests passed, plus two subtests.</p></li>
-<li><p>Full CPU regression: 1,122 passed, 21 skipped and the same 27 pre-existing failures;
-comparison with the main baseline found no new failures.</p></li>
-<li><p>The current service code imported a real Nov-04 Mixer recording with two arms
-and three cameras, fitted a support patch and generated its Blender assets.</p></li>
-<li><p>CUDA and the native Hybrid renderer initialized on the RTX 4090. A one-second,
-five-frame model replay completed through MCP; an additional diagnostic-camera
-replay completed through the CLI. Neither contains a full reconstructed Mixer
-interaction or proves task success. Real2Sim’s existing full-scene physics path
-retains its separate evaluation and unresolved physical-task conditions.</p></li>
-<li><p>Single-arm replay now uses the same explicit small-noise limit projection as
-the scene worker and records raw/projected values. Cached mesh resolution uses
-the configured package root; the original URDF and physical limits are unchanged.</p></li>
-</ul>
-<p>See <a class="reference external" href="https://github.com/EDEM-AI/autoreal/blob/main/docs/real2sim/evidence/20261110-harness-integration.json">the evidence summary (private repository)</a>. Local video,
-worker logs and JSON receipts are under <code class="docutils literal notranslate"><span class="pre">runtime/integration-tests/real2sim-20261110/</span></code>.
-The native tests used the already available matching NVIDIA user libraries described
-in <a class="reference external" href="https://github.com/EDEM-AI/autoreal/blob/main/docs/real2sim/AUTONOMOUS.md#%E6%9C%AC%E6%9C%BA%E4%B8%B4%E6%97%B6%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83">AUTONOMOUS.md (private repository)</a>; ordinary system NVML still has
-the recorded driver/library mismatch. No system driver was changed.</p>
-<p>The launcher prints <code class="docutils literal notranslate"><span class="pre">CONFIGURATION</span></code> and <code class="docutils literal notranslate"><span class="pre">WORKSPACE</span></code> paths. For an actual interrupted
-native Agent run, use <code class="docutils literal notranslate"><span class="pre">--resume</span> <span class="pre">/path/operator-input.json</span></code>. A prepare-only deployment
-has no Agent conversation to resume; start a fresh run after inspecting it.</p>
+<section id="verify-a-transferred-controller">
+<h2>Verify a transferred controller<a class="headerlink" href="#verify-a-transferred-controller" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>The real agent checks compatibility, observes the scene and tests the transferred code. For a reset request, the operator restores the scene before replying with a unique scene ID and the printed <code class="docutils literal notranslate"><span class="pre">REAL_SESSION</span></code> path.</p></li>
+<li><p>Registration freezes the revised program. Rehearsal runs those exact bytes twice in the original simulation before real rehearsal. A failed simulation check blocks real rehearsal. Editing the code or changing the source scene invalidates the previous check.</p></li>
+<li><p>Two formal trials execute the frozen program on the real robot without a model choosing individual movements. Only two successful real trials establish real verification for <code class="docutils literal notranslate"><span class="pre">real-controller/skill_package.json</span></code>.</p></li>
+</ol>
+<p>When the requested reset is complete, the operator can reply from another terminal using the host environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/host_env.sh
+<span class="s2">"</span><span class="nv">$ROBOSYN_RUA_PYTHON</span><span class="s2">"</span><span class="w"> </span>scripts/realistic-env/reply_operator.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--session<span class="w"> </span>/path/to/printed/real-session<span class="w"> </span>--scene-id<span class="w"> </span>click-bell-real-trial-1
+</pre></div>
+</div>
+<p>Keep the simulation receipt, revision and real trial outcomes together. A successful simulator diagnostic, controller export or single real trial alone leaves verification pending.</p>
+<p>For a separate frozen-code trial, inspect <code class="docutils literal notranslate"><span class="pre">real_verification_result.json</span></code>.
+The runner records <code class="docutils literal notranslate"><span class="pre">successful_real_trials</span></code> and sets <code class="docutils literal notranslate"><span class="pre">real_task_verified</span></code>
+only after two successful trials. Keep <a class="reference internal" href="../PIPER.html#operator-resets-motion-and-evaluation"><span class="std std-ref">physical evaluation evidence</span></a>
+separate from simulation measurements.</p>
+<p><a id="local-verification-on-2026-11-10"></a></p>
 </section>
-<section id="remaining-realsim-loop-work">
-<h2>Remaining Real–Sim loop work<a class="headerlink" href="#remaining-realsim-loop-work" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>Interactive <code class="docutils literal notranslate"><span class="pre">sim_piper</span></code>: initialize/reset the reconstructed scene and accept new
-Agent-selected actions, instead of deriving actions from a real recording.</p></li>
-<li><p>Portable versioned <code class="docutils literal notranslate"><span class="pre">SceneBundle</span></code>/<code class="docutils literal notranslate"><span class="pre">EpisodeManifest</span></code> contracts across deployments;
-current scene/asset/recording JSON files retain their existing schemas and paths.</p></li>
-<li><p>Shared real/sim Piper control semantics and simulation-to-real Skill candidates.</p></li>
-<li><p>Record real validation of each candidate and measure reuse/token savings.</p></li>
-</ul>
-<p>Reconstruction metrics, a successful render or a replay are not evidence that a
-new autonomous manipulation policy has learned the task. Simulation evidence must
-remain distinguishable from real validation.</p>
+<section id="what-the-integration-check-covered">
+<h2>What the integration check covered<a class="headerlink" href="#what-the-integration-check-covered" title="Link to this heading">¶</a></h2>
+<p>The November 2026 integration check imported a two-arm, three-camera Mixer
+recording, fitted a support surface and generated Blender assets. The native
+renderer produced five frames in a one-second kinematic replay. This tested
+the path from recording to rendered frames. The replay had no physical task
+verdict and did not validate a ClickBell transfer.</p>
+<p><a id="remaining-realsim-loop-work"></a></p>
+</section>
+<section id="limits-of-a-successful-trial">
+<h2>Limits of a successful trial<a class="headerlink" href="#limits-of-a-successful-trial" title="Link to this heading">¶</a></h2>
+<p>Repeated resets of one captured scene measure repeatability in that layout.
+To assess generalization, collect independent scenes and evaluate the same
+controller revision in each one. Record changes to calibration, geometry
+and controller code. See <a class="reference internal" href="TROUBLESHOOTING.html"><span class="std std-doc">troubleshooting</span></a> for examples
+of visual agreement without validated contact.</p>
 </section>
 </section>
 
@@ -556,23 +427,23 @@ remain distinguishable from real validation.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../ARCHITECTURE.html">
+          <a class="next-page" href="TROUBLESHOOTING.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Architecture</div>
+                <div class="title">Real2Sim troubleshooting</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="README.html">
+          <a class="prev-page" href="AUTONOMOUS.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Piper Real2Sim in RoboSyn-RUA</div>
+                <div class="title">Autonomous Mixer reconstruction</div>
                 
               </div>
             </a>
@@ -603,13 +474,13 @@ remain distinguishable from real validation.</p>
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Real2Sim integration with the common Harness</a><ul>
+<li><a class="reference internal" href="#">ClickBell simulation and controller transfer</a><ul>
 <li><a class="reference internal" href="#complete-clickbell-research-workflow">Complete ClickBell research workflow</a></li>
-<li><a class="reference internal" href="#connected-flow">Connected flow</a></li>
-<li><a class="reference internal" href="#commands">Commands</a></li>
-<li><a class="reference internal" href="#clickbell-captured-scene-interactive-simulation-real-trial">ClickBell: captured scene → interactive simulation → real trial</a></li>
-<li><a class="reference internal" href="#local-verification-on-2026-11-10">Local verification on 2026-11-10</a></li>
-<li><a class="reference internal" href="#remaining-realsim-loop-work">Remaining Real–Sim loop work</a></li>
+<li><a class="reference internal" href="#interactive-simulation">Interactive simulation</a></li>
+<li><a class="reference internal" href="#transfer-a-completed-simulation">Transfer a completed simulation</a></li>
+<li><a class="reference internal" href="#verify-a-transferred-controller">Verify a transferred controller</a></li>
+<li><a class="reference internal" href="#what-the-integration-check-covered">What the integration check covered</a></li>
+<li><a class="reference internal" href="#limits-of-a-successful-trial">Limits of a successful trial</a></li>
 </ul>
 </li>
 </ul>
