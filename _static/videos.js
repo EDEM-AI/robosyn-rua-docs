@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   for (const clip of clips) {
     const task = clip.closest("tr")?.querySelector("td")?.textContent.trim();
-    const label = task ? task + " · " + clip.textContent.trim() : "Click Bell · Episode 1";
+    const label = (task ? task + " · " : "") + clip.textContent.trim();
     clip.setAttribute("aria-label", "Play " + label);
     clip.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

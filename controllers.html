@@ -372,6 +372,26 @@ Those examples can differ for Handle Basket, Manipulate Pipette, Sample Loading,
 Table Rearrangement and Water Pouring. Their historical scores and skill lists
 describe their own source runs. The table above applies only to the archive.</p>
 </section>
+<section id="single-task-replay">
+<h2>Single task replay<a class="headerlink" href="#single-task-replay" title="Link to this heading">¶</a></h2>
+<p>Choose a ZIP from the <a class="reference internal" href="benchmark.html#task-catalog"><span class="std std-ref">task catalog</span></a>.
+Extract it into an empty directory. Each ZIP contains one task folder with
+its manifest and all prerequisite stages. Use that folder for <code class="docutils literal notranslate"><span class="pre">--package</span></code>.</p>
+<p>After <a class="reference internal" href="ROBOSYN.html#linux-setup"><span class="std std-ref">Linux simulator setup</span></a>, run these
+commands from the private repository root. Set <code class="docutils literal notranslate"><span class="pre">PACKAGE</span></code> to the directory
+containing <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>. Replace <code class="docutils literal notranslate"><span class="pre">0</span></code> with an available GPU index.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>scripts/simulation-env/robosyn_env.sh
+<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">/agent-tools/sandbox/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+<span class="nv">PY</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROBOSYN_RUA_RUNTIME_ROOT</span><span class="s2">/envs/host/bin/python"</span>
+<span class="nv">REPLAY</span><span class="o">=</span>scripts/simulation-env/replay_robosyn_controller.py
+<span class="nv">PACKAGE</span><span class="o">=</span>/path/to/extracted_task
+<span class="s2">"</span><span class="nv">$PY</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$REPLAY</span><span class="s2">"</span><span class="w"> </span>--package<span class="w"> </span><span class="s2">"</span><span class="nv">$PACKAGE</span><span class="s2">"</span><span class="w"> </span>--verify-only<span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$PY</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$REPLAY</span><span class="s2">"</span><span class="w"> </span>--package<span class="w"> </span><span class="s2">"</span><span class="nv">$PACKAGE</span><span class="s2">"</span><span class="w"> </span>--gpu<span class="w"> </span><span class="m">0</span><span class="w"> </span>--episodes<span class="w"> </span><span class="m">1</span><span class="w"> </span>--collection<span class="w"> </span><span class="m">645</span>
+</pre></div>
+</div>
+<p>This checks the package and runs one development layout. The remaining
+sections cover the combined archive.</p>
+</section>
 <section id="download">
 <h2>Download<a class="headerlink" href="#download" title="Link to this heading">¶</a></h2>
 <p>Anyone can verify the ZIP and each packaged file using Python 3.12.
@@ -535,6 +555,7 @@ collection, episode count and number of missing verdicts with each replay rate.<
             <ul>
 <li><a class="reference internal" href="#">Download, verify and replay frozen controllers</a><ul>
 <li><a class="reference internal" href="#available-packages">Available packages</a></li>
+<li><a class="reference internal" href="#single-task-replay">Single task replay</a></li>
 <li><a class="reference internal" href="#download">Download</a></li>
 <li><a class="reference internal" href="#prepare-for-replay">Prepare for replay</a></li>
 <li><a class="reference internal" href="#install-and-verify">Install and verify</a></li>
@@ -557,6 +578,6 @@ collection, episode count and number of missing verdicts with each replay rate.<
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/videos.js?v=2b3ed327"></script>
+    <script src="_static/videos.js?v=e5a9ad17"></script>
     </body>
 </html>
